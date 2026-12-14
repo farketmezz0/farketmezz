@@ -1,0 +1,38 @@
+[
+  {
+    "id": "eti-negro-110g",
+    "name": "Eti Negro Bisküvi 110 g",
+    "brand": "Eti",
+    "category": "Abur Cubur",
+    "prices": {
+      "migros": 24.50,
+      "carrefoursa": 23.90,
+      "a101": 21.50,
+      "sok": 22.00
+    }
+  },
+  {
+    "id": "ulker-cikolatali-gofret-36g",
+    "name": "Ülker Çikolatalı Gofret 36 g",
+    "brand": "Ülker",
+    "category": "Abur Cubur",
+    "prices": {
+      "migros": 12.00,
+      "carrefoursa": 11.75,
+      "a101": 10.50,
+      "sok": 10.50
+    }
+  },
+  {
+    "id": "coca-cola-330ml",
+    "name": "Coca-Cola Kutu 330 ml",
+    "brand": "Coca-Cola",
+    "category": "Yiyecek İçecek",
+    "prices": {
+      "migros": 30.00,
+      "carrefoursa": 29.50,
+      "a101": null,
+      "sok": 28.00
+    }
+  }
+]
