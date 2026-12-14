@@ -1,0 +1,3080 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<script>
+// Detect device form factor and older/lower-power mobile WebKit (including iPhone 8 Plus)
+// so heavy backdrop blurs and continuous CSS animations do not stall initial rendering.
+(function() {
+  var root = document.documentElement;
+  var ua = navigator.userAgent || "";
+  var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var isAndroid = /Android/i.test(ua);
+  var isTablet = (/iPad|Tablet|PlayBook/i.test(ua)) ||
+    (isAndroid && !/Mobile/i.test(ua)) ||
+    (isIOS && Math.max(window.screen.width || 0, window.screen.height || 0) >= 768 && window.innerWidth >= 700);
+
+  var isIPhone8Plus = isIOS && (
+    (window.screen.width === 414 && window.screen.height === 736) ||
+    (window.screen.width === 736 && window.screen.height === 414) ||
+    /iPhone\s*10,[25]/i.test(ua)
+  );
+
+  var mem = navigator.deviceMemory || 0;
+  var cores = navigator.hardwareConcurrency || 0;
+  var saveData = !!(navigator.connection && navigator.connection.saveData);
+  var lowPower = isIPhone8Plus || saveData || (mem > 0 && mem <= 4) || (cores > 0 && cores <= 4) ||
+    (isAndroid && /SM-A0|SM-A1|SM-A2|SM-J|SM-G5|SM-G6|Redmi 9|Redmi 10A|Redmi A|C20|C21|C25|Moto E|Galaxy A0|Realme C/i.test(ua)) ||
+    (isIOS && !isTablet && /OS [89]|OS 1[0-4]_/i.test(ua));
+
+  if (isIOS) root.classList.add("os-ios");
+  if (isIPhone8Plus) root.classList.add("device-iphone-8-plus");
+  if (isAndroid) root.classList.add("os-android");
+  if (isIOS || isAndroid) root.classList.add("is-mobile-os");
+  root.classList.add(isTablet ? "device-tablet" : "device-phone");
+  if (lowPower) root.classList.add("perf-potato");
+})();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#070812">
+<title>FARKETMEZZ — FARKETMEZZ -BANA BİR ŞEY ÖNER</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&family=Outfit:wght@500;600;700;800;900&display=swap');
+
+:root {
+  --bg: #070812;
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --glass-highlight: rgba(255, 255, 255, 0.38);
+  --text: #f8f7ff;
+  --muted: #a7a5c2;
+  --pink: #ff6eb4;
+  --purple: #a78bfa;
+  --cyan: #5ce1e6;
+  --basket-cream: #faf7f2;
+  --basket-body: #e6d5bc;
+  --basket-body-dark: #c9ab82;
+  --basket-rim: #f5ecde;
+  --basket-ink: #18181b;
+  --spring: cubic-bezier(0.22, 1.25, 0.36, 1);
+  --ease-apple: cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  color: var(--text);
+  background: var(--bg);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: clip;
+  position: relative;
+}
+
+button, a, select, .product, .cat {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button, input, select, textarea { font: inherit; }
+button { color: inherit; }
+
+/* Cosmic aurora background layer */
+.aurora {
+  position: fixed;
+  inset: -30%;
+  z-index: -3;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 16% 18%, rgba(143, 83, 255, 0.28), transparent 38%),
+    radial-gradient(ellipse at 84% 20%, rgba(255, 80, 169, 0.22), transparent 36%),
+    radial-gradient(ellipse at 52% 84%, rgba(34, 211, 238, 0.18), transparent 40%),
+    radial-gradient(ellipse at 90% 90%, rgba(113, 75, 255, 0.20), transparent 32%);
+  filter: blur(54px);
+  animation: aurora 20s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes aurora {
+  0% { transform: translate3d(-3%, -2%, 0) rotate(0deg) scale(1); }
+  100% { transform: translate3d(4%, 3%, 0) rotate(10deg) scale(1.1); }
+}
+
+/* Clean non-overlapping background watermark */
+.bg-watermark {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.bg-watermark svg {
+  width: min(1240px, 95vw);
+  height: auto;
+  opacity: 0.065;
+  transform: rotate(-3deg);
+  filter:
+    drop-shadow(0 0 12px rgba(167, 139, 250, 0.25))
+    drop-shadow(0 0 24px rgba(92, 225, 230, 0.14));
+  user-select: none;
+}
+
+.noise {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.1;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+}
+
+.container {
+  width: min(1300px, 92%);
+  margin: auto;
+}
+
+/* Liquid glass surfaces */
+.liquid-glass {
+  position: relative;
+  background:
+    radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.14), transparent 72%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.035));
+  border: 1px solid var(--glass-border);
+  border-top-color: var(--glass-highlight);
+  backdrop-filter: blur(28px) saturate(185%);
+  -webkit-backdrop-filter: blur(28px) saturate(185%);
+  box-shadow:
+    0 18px 46px rgba(0, 0, 0, 0.28),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.24),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+  transition: background 0.35s var(--ease-apple),
+              border-color 0.35s var(--ease-apple),
+              box-shadow 0.35s var(--ease-apple),
+              transform 0.34s var(--spring);
+}
+
+.liquid-glass-hover:hover {
+  background:
+    radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.2), transparent 72%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.06));
+  border-color: rgba(255, 255, 255, 0.32);
+  border-top-color: rgba(255, 255, 255, 0.56);
+  box-shadow:
+    0 22px 54px rgba(167, 139, 250, 0.16),
+    inset 0 1.5px 1.2px rgba(255, 255, 255, 0.36);
+}
+
+/* Header navigation */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  padding: max(10px, env(safe-area-inset-top)) 0 10px;
+  background: linear-gradient(180deg, rgba(7, 8, 18, 0.85), rgba(7, 8, 18, 0.24));
+  pointer-events: none;
+}
+
+.nav {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px 8px 14px;
+  border-radius: 26px;
+  min-width: 0;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 900;
+  letter-spacing: 1px;
+  font-size: clamp(14px, 2vw, 20px);
+  text-decoration: none;
+  color: var(--text);
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.logo > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.logo-mark {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 28% 22%, rgba(255, 255, 255, 0.34), transparent 60%),
+    linear-gradient(135deg, rgba(167, 139, 250, 0.36), rgba(255, 110, 180, 0.24) 55%, rgba(92, 225, 230, 0.3));
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  border-top-color: rgba(255, 255, 255, 0.65);
+  box-shadow:
+    0 10px 26px rgba(167, 139, 250, 0.28),
+    0 0 18px rgba(92, 225, 230, 0.14),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.55);
+  flex-shrink: 0;
+  transition: transform 0.32s var(--spring), box-shadow 0.32s var(--spring);
+}
+
+.logo:hover .logo-mark {
+  transform: scale(1.06) rotate(-3deg);
+}
+
+.nav-right {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.pill-btn, .icon-btn, .primary-btn, .secondary-btn {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-top-color: rgba(255, 255, 255, 0.34);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.05));
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 6px 18px rgba(0, 0, 0, 0.22);
+  border-radius: 999px;
+  padding: 9px 14px;
+  min-height: 40px;
+  font-weight: 600;
+  font-size: 13.5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.28s var(--spring);
+}
+
+.pill-btn:hover, .icon-btn:hover, .secondary-btn:hover {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.08));
+  border-color: rgba(255, 255, 255, 0.42);
+  transform: translateY(-2px);
+}
+
+.pill-btn:active, .icon-btn:active, .secondary-btn:active, .primary-btn:active {
+  transform: scale(0.96);
+}
+
+.pill-btn.active-fav {
+  background: linear-gradient(125deg, rgba(255, 110, 180, 0.36), rgba(167, 139, 250, 0.34));
+  border-color: rgba(255, 110, 180, 0.68);
+}
+
+.pill-btn.active-cart {
+  background: linear-gradient(125deg, rgba(92, 225, 230, 0.34), rgba(167, 139, 250, 0.34));
+  border-color: rgba(92, 225, 230, 0.68);
+}
+
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.primary-btn {
+  background:
+    radial-gradient(circle at 30% 15%, rgba(255, 255, 255, 0.34), transparent 65%),
+    linear-gradient(125deg, #9b6bff, #f06cb8);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  box-shadow:
+    0 10px 28px rgba(164, 119, 255, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.48);
+  font-weight: 800;
+}
+
+.primary-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+
+/* Hero section */
+.hero {
+  padding: 30px 0 18px;
+  display: grid;
+  grid-template-columns: 1.2fr 0.85fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.eyebrow {
+  color: var(--cyan);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+h1 {
+  font: 900 clamp(30px, 4.8vw, 58px)/1.06 'Outfit', sans-serif;
+  letter-spacing: -1.2px;
+  margin: 8px 0 14px;
+}
+
+h1 span {
+  background: linear-gradient(100deg, #ff7eb9, #a98bff 52%, #5ce1e6);
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.hero p {
+  color: var(--muted);
+  line-height: 1.68;
+  max-width: 580px;
+  font-size: 14.8px;
+  margin: 0;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+/* Hero basket showcase and orbiting bubbles */
+.hero-art {
+  min-height: 340px;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.basket-orbit-track {
+  position: relative;
+  width: 320px;
+  height: 320px;
+  display: grid;
+  place-items: center;
+}
+
+.orbit {
+  position: absolute;
+  width: 298px;
+  height: 298px;
+  border: 1px dashed rgba(250, 247, 242, 0.25);
+  border-radius: 50%;
+  animation: spin 34s linear infinite;
+  pointer-events: none;
+  will-change: transform;
+}
+
+@keyframes spin { to { transform: rotate3d(0, 0, 1, 360deg); } }
+
+.hero-pack-stage {
+  position: relative;
+  z-index: 2;
+  width: 268px;
+  height: 240px;
+  display: grid;
+  place-items: center;
+  animation: basketFloat 4.6s ease-in-out infinite;
+  filter: drop-shadow(0 22px 28px rgba(0, 0, 0, 0.52));
+  will-change: transform;
+}
+
+@keyframes basketFloat {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-1.2deg); }
+  50% { transform: translate3d(0, -8px, 0) rotate(1.2deg); }
+}
+
+.basket-scene {
+  position: relative;
+  width: 260px;
+  height: 228px;
+}
+
+.basket-handle-arc {
+  position: absolute;
+  left: 58px;
+  right: 58px;
+  top: 4px;
+  height: 70px;
+  border-radius: 70px 70px 0 0;
+  border: 8px solid var(--basket-body-dark);
+  border-bottom: none;
+  box-shadow: inset 0 2px 0 var(--basket-cream), 0 4px 10px rgba(0, 0, 0, 0.35);
+  z-index: 0;
+}
+
+.basket-back-rim {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 78px;
+  height: 26px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #b8986d, #8c6d46);
+  border: 2px solid var(--basket-ink);
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.35);
+  z-index: 1;
+}
+
+.basket-items-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.basket-mini {
+  position: absolute;
+  transition: transform 0.35s var(--spring);
+}
+
+.basket-front-shell {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 8px;
+  height: 84px;
+  border-radius: 14px 14px 28px 28px;
+  background: linear-gradient(180deg, var(--basket-rim) 0%, var(--basket-body) 22%, var(--basket-body-dark) 100%);
+  border: 2px solid var(--basket-ink);
+  box-shadow:
+    0 14px 26px rgba(0, 0, 0, 0.45),
+    inset 0 3px 0 rgba(255, 255, 255, 0.65);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  z-index: 3;
+}
+
+.basket-weave-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.orbit-bubble-spinner {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  animation: basketBubbleOrbit 14s linear infinite;
+  will-change: transform;
+}
+
+@keyframes basketBubbleOrbit {
+  0% { transform: rotate3d(0, 0, 1, 0deg); }
+  100% { transform: rotate3d(0, 0, 1, 360deg); }
+}
+
+.orbit-slot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.orbit-slot-snack {
+  transform: translate(calc(-50% + 148px), -50%);
+}
+
+.orbit-slot-food {
+  transform: translate(calc(-50% - 148px), -50%);
+}
+
+.bubble-counter-spin {
+  animation: basketBubbleCounterSpin 14s linear infinite;
+  will-change: transform;
+}
+
+@keyframes basketBubbleCounterSpin {
+  0% { transform: rotate3d(0, 0, 1, 0deg); }
+  100% { transform: rotate3d(0, 0, 1, -360deg); }
+}
+
+.bubble-pill {
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.35px;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--basket-cream);
+  color: var(--basket-ink);
+  border: 2px solid var(--basket-ink);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.38), inset 0 1px 0 #ffffff;
+}
+
+.bubble-pill.bubble-snack {
+  background: linear-gradient(135deg, #fff5fa, #f3e8ff);
+  border-color: #db2777;
+  color: #4a044e;
+}
+
+.bubble-pill.bubble-food {
+  background: linear-gradient(135deg, #ecfeff, #f0fdf4);
+  border-color: #0891b2;
+  color: #083344;
+}
+
+/* Quick random suggestion bar */
+.quick-discovery {
+  padding: 20px 24px;
+  border-radius: 28px;
+  margin: 8px 0 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  overflow: hidden;
+}
+
+.discovery-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.discovery-preview-pack {
+  width: 72px;
+  height: 86px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  padding: 6px;
+  transition: transform 0.32s var(--spring);
+}
+
+.quick-discovery:hover .discovery-preview-pack {
+  transform: scale(1.06) rotate(-3deg);
+}
+
+.discovery-text {
+  min-width: 0;
+}
+
+.discovery-text h2 {
+  font: 800 clamp(18px, 2.2vw, 22px)/1.2 'Outfit', sans-serif;
+  margin: 3px 0 4px;
+}
+
+.discovery-text p {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.discovery-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* Stats strip */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin: 0 0 32px;
+}
+
+.stat {
+  padding: 18px 20px;
+  border-radius: 24px;
+}
+
+.stat strong {
+  font: 800 28px 'Outfit', sans-serif;
+  display: block;
+  background: linear-gradient(120deg, #ffffff, #e9d5ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.stat span {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 1.2px;
+}
+
+/* Catalog header and tabs */
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 15px;
+  margin: 28px 0 16px;
+}
+
+.section-head h2 {
+  font: 800 clamp(22px, 3vw, 28px)/1.15 'Outfit', sans-serif;
+  margin: 4px 0 0;
+}
+
+.section-head p {
+  color: var(--muted);
+  font-size: 13.5px;
+  margin: 6px 0 0;
+}
+
+.brand-chip {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 7px 13px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-top-color: rgba(255, 255, 255, 0.32);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px);
+  color: #f1efff;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.categories {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 6px;
+  margin-bottom: 14px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(22px) saturate(170%);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  scrollbar-width: none;
+}
+
+.categories::-webkit-scrollbar { display: none; }
+
+.cat {
+  flex: 0 0 auto;
+  padding: 10px 16px;
+  min-height: 40px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  font-weight: 700;
+  font-size: 13px;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.26s var(--spring);
+}
+
+.cat:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.cat.active {
+  background:
+    radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.28), transparent 70%),
+    linear-gradient(125deg, rgba(164, 119, 255, 0.52), rgba(255, 114, 182, 0.44));
+  border-color: rgba(255, 255, 255, 0.36);
+  box-shadow: 0 6px 20px rgba(164, 119, 255, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+/* Favorites & Cart shelves */
+.shelf-panel {
+  border-radius: 26px;
+  padding: 18px 20px;
+  margin-bottom: 18px;
+}
+
+.shelf-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.shelf-header h3 {
+  font: 800 19px 'Outfit', sans-serif;
+  margin: 2px 0 0;
+}
+
+.shelf-empty {
+  text-align: center;
+  padding: 24px 16px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px dashed rgba(255, 255, 255, 0.22);
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+.shelf-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+  gap: 12px;
+}
+
+.shelf-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 13px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  transition: transform 0.25s var(--spring), background 0.22s ease, border-color 0.22s ease;
+}
+
+.shelf-card:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.11);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.shelf-mini-pack {
+  width: 44px;
+  height: 52px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.cart-item-main { flex: 1; min-width: 0; }
+.cart-item-title { font-weight: 700; font-size: 13.5px; color: var(--text); }
+.cart-item-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+.qty-controls { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+.qty-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.09);
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+.qty-btn:hover { background: rgba(255, 255, 255, 0.2); }
+
+/* Filter toolbar */
+.toolbar {
+  display: grid;
+  grid-template-columns: 1fr 190px 190px 210px;
+  gap: 12px;
+  margin: 12px 0 22px;
+}
+
+.search-wrap { position: relative; }
+
+.search-wrap svg {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.search, .select, .textarea {
+  width: 100%;
+  padding: 12px 15px;
+  min-height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-top-color: rgba(255, 255, 255, 0.3);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.075);
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 6px 18px rgba(0, 0, 0, 0.16);
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.search { padding-left: 42px; border-radius: 999px; }
+.select { border-radius: 999px; }
+
+.textarea {
+  min-height: 100px;
+  resize: vertical;
+  line-height: 1.55;
+}
+
+.search:hover, .select:hover, .textarea:hover {
+  background: rgba(255, 255, 255, 0.11);
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+.search:focus, .select:focus, .textarea:focus {
+  border-color: rgba(196, 164, 255, 0.72);
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.22);
+}
+
+.select option { background: #141629; color: var(--text); }
+
+/* Product grid and cards */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.product {
+  position: relative;
+  overflow: hidden;
+  border-radius: 26px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.product:hover {
+  transform: translateY(-7px) scale(1.015);
+  border-color: rgba(255, 255, 255, 0.36);
+  border-top-color: rgba(255, 255, 255, 0.62);
+  background:
+    radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.2), transparent 72%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.055));
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.46), 0 0 28px rgba(167, 139, 250, 0.16), inset 0 1.5px 1px rgba(255, 255, 255, 0.38);
+}
+
+.product::after {
+  content: "";
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: var(--glow, #a78bfa);
+  filter: blur(65px);
+  opacity: 0.18;
+  right: -45px;
+  top: -45px;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.product:hover::after { opacity: 0.32; }
+
+.product-art {
+  height: 164px;
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 30% 25%, var(--art1, #514078), var(--art2, #1b1d34));
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+.product-art::before {
+  content: "";
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 50%;
+  transform: translate(28px, 24px);
+  pointer-events: none;
+}
+
+.pack-visual {
+  width: 116px;
+  height: 136px;
+  display: grid;
+  place-items: center;
+  z-index: 1;
+  transition: transform 0.36s var(--spring);
+  filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.48));
+}
+
+.product:hover .pack-visual {
+  transform: scale(1.09) rotate(-4deg) translateY(-2px);
+}
+
+.product-label {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  max-width: calc(100% - 58px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 9.5px;
+  letter-spacing: 0.8px;
+  font-weight: 800;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(8, 9, 19, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(12px);
+  z-index: 2;
+}
+
+.heart {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  background: rgba(8, 9, 19, 0.62);
+  backdrop-filter: blur(12px);
+  font-size: 16px;
+  z-index: 2;
+  transition: transform 0.25s var(--spring), background 0.2s ease, color 0.2s ease;
+}
+
+.heart:hover {
+  transform: scale(1.14);
+  background: rgba(255, 110, 180, 0.28);
+}
+
+.heart.active {
+  color: #ff6eb4;
+  border-color: rgba(255, 110, 180, 0.58);
+  background: rgba(255, 110, 180, 0.22);
+}
+
+.brand {
+  font-size: 10.5px;
+  color: var(--cyan);
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.product h3 {
+  font: 800 17px 'Outfit', sans-serif;
+  margin: 5px 0 6px;
+  line-height: 1.25;
+}
+
+.product .variant {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+  margin-bottom: 12px;
+}
+
+.cheapest-banner {
+  margin-top: auto;
+  padding: 10px 12px;
+  border-radius: 15px;
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(110, 231, 183, 0.52);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cheapest-banner-text {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 12.5px;
+  color: #6ee7b7;
+  line-height: 1.25;
+}
+
+.card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.11);
+}
+
+.card-bottom span {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.detail-link {
+  font-size: 11px;
+  color: #ede4ff;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  white-space: nowrap;
+}
+
+.empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 56px 20px;
+  color: var(--muted);
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px dashed rgba(255, 255, 255, 0.22);
+}
+
+/* Feedback section */
+.feedback-section {
+  margin: 42px 0 18px;
+}
+
+.feedback-box {
+  padding: 24px;
+  border-radius: 28px;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.feedback-form {
+  display: grid;
+  gap: 12px;
+}
+
+.feedback-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.feedback-form label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+  display: block;
+}
+
+.feedback-form input, .feedback-form select, .feedback-form textarea {
+  margin-top: 6px;
+}
+
+.feedback-side {
+  padding: 18px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.feedback-side h3 {
+  font: 800 17px 'Outfit', sans-serif;
+  margin: 4px 0 8px;
+}
+
+.feedback-side p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin: 0 0 14px;
+}
+
+.feedback-list {
+  display: grid;
+  gap: 10px;
+  max-height: 240px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-right: 4px;
+}
+
+.feedback-item {
+  padding: 11px 13px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 12.5px;
+}
+
+.feedback-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+  font-weight: 700;
+  color: var(--cyan);
+  font-size: 11px;
+}
+
+.feedback-item-msg {
+  color: var(--text);
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 28px 0 calc(28px + env(safe-area-inset-bottom));
+  margin-top: 44px;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+/* Detail modal and price comparison matrix */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(5, 6, 15, 0.76);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  display: none;
+  place-items: center;
+  padding: 16px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.modal-backdrop.show {
+  display: grid;
+  animation: fade 0.22s ease;
+}
+
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+.modal {
+  width: min(540px, 100%);
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 20px 22px;
+  border-radius: 30px;
+  position: relative;
+  animation: modalPop 0.28s var(--spring);
+  background:
+    radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.14), transparent 70%),
+    linear-gradient(155deg, rgba(28, 30, 54, 0.94), rgba(13, 15, 30, 0.97));
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-top-color: rgba(255, 255, 255, 0.42);
+  backdrop-filter: blur(32px) saturate(190%);
+  -webkit-backdrop-filter: blur(32px) saturate(190%);
+  box-shadow:
+    0 28px 70px rgba(0, 0, 0, 0.68),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.28);
+}
+
+@keyframes modalPop {
+  from { transform: translateY(18px) scale(0.95); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+.close {
+  position: sticky;
+  float: right;
+  top: 0;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(20, 22, 42, 0.85);
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  z-index: 5;
+  transition: background 0.2s ease, transform 0.24s var(--spring);
+}
+
+.close:hover {
+  background: rgba(255, 255, 255, 0.22);
+  transform: rotate(90deg);
+}
+
+.detail-header-row {
+  display: grid;
+  grid-template-columns: 124px 1fr;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 14px;
+  padding-right: 12px;
+  clear: both;
+}
+
+.modal-art {
+  width: 124px;
+  height: 138px;
+  border-radius: 22px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 10px 24px rgba(0, 0, 0, 0.32);
+  flex-shrink: 0;
+}
+
+.modal-pack-wrap {
+  width: 88px;
+  height: 104px;
+  display: grid;
+  place-items: center;
+  filter: drop-shadow(0 12px 16px rgba(0, 0, 0, 0.52));
+  animation: modalPackPop 0.35s var(--spring);
+}
+
+@keyframes modalPackPop {
+  from { transform: scale(0.84) rotate(-6deg); opacity: 0.4; }
+  to { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.detail-meta-col {
+  min-width: 0;
+}
+
+.modal h2 {
+  font: 800 22px/1.15 'Outfit', sans-serif;
+  margin: 4px 0 6px;
+}
+
+.modal p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.market-note {
+  font-size: 12px;
+  color: #e2e8f0;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 18px;
+  padding: 11px 13px;
+  margin: 0 0 14px;
+  line-height: 1.5;
+}
+
+.modal-price-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.price-cell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 9px 11px;
+  border-radius: 12px;
+  font-size: 11.5px;
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.price-cell .m-name {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.price-cell .m-val {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 12px;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.price-cell.cheapest {
+  background: rgba(16, 185, 129, 0.18);
+  border-color: rgba(110, 231, 183, 0.58);
+}
+
+.price-cell.cheapest .m-val {
+  color: #6ee7b7;
+}
+
+.price-cell.priciest {
+  background: rgba(244, 63, 94, 0.16);
+  border-color: rgba(253, 164, 175, 0.48);
+}
+
+.price-cell.priciest .m-val {
+  color: #fda4af;
+}
+
+.price-cell.na {
+  opacity: 0.45;
+}
+
+.modal-actions-three {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 6px;
+}
+
+/* Toast and feedback bubble */
+.toast {
+  position: fixed;
+  z-index: 90;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  left: 50%;
+  max-width: min(92vw, 440px);
+  transform: translate(-50%, 24px) scale(0.94);
+  opacity: 0;
+  pointer-events: none;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: rgba(22, 24, 44, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  transition: transform 0.36s var(--spring), opacity 0.32s var(--ease-apple);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+
+.feedback-thanks-bubble {
+  position: fixed;
+  z-index: 95;
+  bottom: calc(22px + env(safe-area-inset-bottom));
+  left: 50%;
+  max-width: min(92vw, 500px);
+  padding: 14px 22px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #ffffff;
+  background:
+    radial-gradient(circle at 25% 20%, rgba(255, 255, 255, 0.28), transparent 65%),
+    linear-gradient(125deg, rgba(155, 107, 255, 0.95), rgba(240, 108, 184, 0.92));
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow:
+    0 18px 42px rgba(155, 107, 255, 0.38),
+    0 0 28px rgba(255, 110, 180, 0.28),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(24px) saturate(185%);
+  -webkit-backdrop-filter: blur(24px) saturate(185%);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 28px) scale(0.88);
+  transition: transform 0.42s var(--spring), opacity 0.36s var(--ease-apple);
+}
+
+.feedback-thanks-bubble.show {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+
+.neon-particle {
+  position: fixed;
+  pointer-events: none;
+  border-radius: 50%;
+  z-index: 9998;
+  will-change: transform, opacity;
+  animation: particleBurst var(--dur, 620ms) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes particleBurst {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(0.15);
+    opacity: 0;
+  }
+}
+
+/* Responsive breakpoints */
+@media (max-width: 1024px) {
+  .product-grid { grid-template-columns: repeat(3, 1fr); }
+  .toolbar { grid-template-columns: 1fr 1fr; }
+  .search-wrap { grid-column: 1 / -1; }
+}
+
+@media (max-width: 768px) {
+  .container { width: 94%; }
+  .nav { border-radius: 22px; padding: 7px 10px 7px 12px; gap: 8px; }
+  .logo { gap: 8px; letter-spacing: 0.6px; }
+  .logo-mark { width: 36px; height: 36px; border-radius: 12px; }
+  .pill-btn { padding: 8px 11px; min-height: 38px; font-size: 13px; }
+  .icon-btn { width: 38px; height: 38px; }
+
+  .hero { grid-template-columns: 1fr; padding-top: 16px; gap: 12px; }
+  h1 { margin: 6px 0 10px; letter-spacing: -0.8px; }
+  .hero p { font-size: 14px; line-height: 1.6; }
+  .hero-actions { gap: 8px; margin-top: 16px; }
+  .hero-actions .primary-btn,
+  .hero-actions .secondary-btn { flex: 1 1 auto; min-height: 44px; font-size: 13.5px; }
+
+  .hero-art { min-height: 256px; overflow: hidden; }
+  .basket-orbit-track { transform: scale(0.74); transform-origin: center center; }
+  .orbit { width: 256px; height: 256px; }
+  .orbit-slot-snack { transform: translate(calc(-50% + 128px), -50%); }
+  .orbit-slot-food { transform: translate(calc(-50% - 128px), -50%); }
+
+  .quick-discovery { flex-direction: column; align-items: stretch; padding: 16px; border-radius: 22px; gap: 14px; margin: 4px 0 18px; }
+  .discovery-info { gap: 12px; }
+  .discovery-preview-pack { width: 60px; height: 72px; border-radius: 16px; }
+  .discovery-text h2 { font-size: 17px; }
+  .discovery-text p { font-size: 12.5px; }
+  .discovery-actions { width: 100%; gap: 8px; }
+  .discovery-actions button { flex: 1; min-height: 42px; font-size: 13px; }
+
+  .stats { grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 24px; }
+  .stat { padding: 14px 16px; border-radius: 20px; }
+  .stat strong { font-size: 24px; }
+
+  .section-head { flex-direction: column; align-items: flex-start; gap: 8px; margin: 20px 0 12px; }
+  .section-head p { font-size: 12.8px; }
+
+  .toolbar { grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0 16px; }
+  .search-wrap { grid-column: 1 / -1; }
+  .search, .select { font-size: 14px; padding: 10px 13px; min-height: 42px; }
+  .search { padding-left: 38px; }
+  .search-wrap svg { left: 13px; }
+
+  .product-grid { grid-template-columns: repeat(2, 1fr); gap: 11px; }
+  .product { border-radius: 22px; padding: 12px; }
+  .product:hover { transform: none; }
+  .product-art { height: 142px; border-radius: 16px; margin-bottom: 10px; }
+  .pack-visual { width: 98px; height: 114px; }
+  .product h3 { font-size: 15px; margin: 4px 0; }
+  .product .variant { font-size: 11.5px; margin-bottom: 10px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .cheapest-banner { padding: 8px 10px; border-radius: 12px; }
+  .cheapest-banner-text { font-size: 11.5px; }
+
+  .feedback-section { margin: 30px 0 12px; }
+  .feedback-box { grid-template-columns: 1fr; padding: 16px; border-radius: 22px; gap: 16px; }
+  .feedback-row-2 { grid-template-columns: 1fr; gap: 10px; }
+  .feedback-side { padding: 14px; border-radius: 18px; }
+
+  .modal-backdrop { padding: 10px; align-items: end; }
+  .modal { width: 100%; max-height: 90dvh; border-radius: 26px 26px 20px 20px; padding: 16px; }
+  .detail-header-row { grid-template-columns: 1fr; justify-items: center; text-align: center; padding-right: 0; gap: 10px; margin-bottom: 10px; }
+  .modal-art { width: 104px; height: 116px; }
+  .modal-pack-wrap { width: 76px; height: 90px; }
+  .modal h2 { font-size: 19px; }
+  .modal-price-grid { grid-template-columns: 1fr; gap: 6px; }
+  .modal-actions-three { grid-template-columns: 1fr; gap: 7px; }
+  .modal-actions-three button { min-height: 42px; }
+}
+
+@media (max-width: 480px) {
+  .nav-right .pill-btn span.btn-label { display: none; }
+  .logo { font-size: 13.5px; letter-spacing: 0.4px; }
+  .product { padding: 10px; border-radius: 20px; }
+  .product-art { height: 130px; }
+  .pack-visual { width: 90px; height: 106px; }
+  .product h3 { font-size: 14px; }
+  .cheapest-banner-text { font-size: 11px; }
+  .card-bottom span { font-size: 10px; }
+  .detail-link { font-size: 10.5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .aurora, .orbit, .hero-pack-stage, .orbit-bubble-spinner, .bubble-counter-spin, .neon-particle {
+    animation: none !important;
+  }
+}
+
+/* Guarantee product cards and grid remain immediately visible on all devices */
+.product,
+#productGrid,
+.product-grid {
+  visibility: visible !important;
+  opacity: 1 !important;
+  content-visibility: visible !important;
+  contain-intrinsic-size: auto !important;
+}
+
+/* Tablet layout adjustments */
+html.is-mobile-os.device-tablet .product-grid {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+html.is-mobile-os.device-tablet .hero {
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 24px;
+}
+html.is-mobile-os.device-tablet .modal-backdrop {
+  align-items: center;
+  padding: 20px;
+}
+html.is-mobile-os.device-tablet .modal {
+  max-width: 580px;
+  border-radius: 30px;
+  padding: 22px;
+}
+html.is-mobile-os.device-tablet .detail-header-row {
+  grid-template-columns: 124px 1fr;
+  text-align: left;
+  justify-items: stretch;
+}
+html.is-mobile-os.device-tablet .modal-price-grid {
+  grid-template-columns: repeat(2, 1fr);
+}
+html.is-mobile-os.device-tablet .modal-actions-three {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* iOS WebKit optimizations */
+html.os-ios body {
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior-y: auto;
+}
+html.os-ios .liquid-glass,
+html.os-ios .pill-btn,
+html.os-ios .icon-btn,
+html.os-ios .primary-btn,
+html.os-ios .secondary-btn,
+html.os-ios .categories,
+html.os-ios .search,
+html.os-ios .select,
+html.os-ios .textarea {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: rgba(18, 20, 40, 0.88);
+}
+html.os-ios .aurora {
+  filter: none;
+  animation: none;
+  opacity: 0.65;
+  transform: translate3d(0, 0, 0);
+}
+html.os-ios .bg-watermark svg,
+html.os-ios .pack-visual,
+html.os-ios .hero-pack-stage,
+html.os-ios .modal-pack-wrap {
+  filter: none;
+}
+html.os-ios .search,
+html.os-ios .select,
+html.os-ios .textarea,
+html.os-ios input,
+html.os-ios textarea {
+  font-size: 16px;
+}
+html.os-ios.device-phone .hero-actions {
+  flex-direction: column;
+}
+html.os-ios.device-phone .hero-actions .primary-btn,
+html.os-ios.device-phone .hero-actions .secondary-btn {
+  width: 100%;
+  min-height: 46px;
+}
+html.os-ios.device-phone .discovery-actions {
+  flex-direction: row;
+}
+html.os-ios.device-phone .modal-actions-three {
+  gap: 8px;
+}
+html.os-ios.device-phone .modal-actions-three .primary-btn {
+  order: -1;
+  min-height: 46px;
+}
+
+/* iPhone 8 Plus dedicated rendering & GPU relief */
+html.device-iphone-8-plus .noise {
+  display: none !important;
+}
+html.device-iphone-8-plus .product::after {
+  display: none !important;
+}
+html.device-iphone-8-plus .orbit,
+html.device-iphone-8-plus .orbit-bubble-spinner,
+html.device-iphone-8-plus .bubble-counter-spin,
+html.device-iphone-8-plus .hero-pack-stage {
+  animation: none !important;
+}
+html.device-iphone-8-plus .product-grid {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+/* Android optimizations */
+html.os-android .liquid-glass,
+html.os-android .pill-btn,
+html.os-android .icon-btn,
+html.os-android .primary-btn,
+html.os-android .secondary-btn,
+html.os-android .categories,
+html.os-android .search,
+html.os-android .select,
+html.os-android .textarea {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: rgba(18, 20, 40, 0.88);
+}
+html.os-android .aurora {
+  filter: none;
+  animation: none;
+  opacity: 0.65;
+  transform: translate3d(0, 0, 0);
+}
+html.os-android .bg-watermark svg {
+  filter: none;
+}
+html.os-android.device-phone .discovery-actions {
+  flex-direction: column;
+}
+html.os-android.device-phone .discovery-actions button {
+  width: 100%;
+  min-height: 44px;
+}
+html.os-android.device-phone .modal-actions-three .primary-btn {
+  order: 3;
+  min-height: 46px;
+}
+
+/* Low-power device fallback */
+html.perf-potato {
+  scroll-behavior: auto !important;
+}
+html.perf-potato .aurora {
+  animation: none !important;
+  filter: none !important;
+  opacity: 0.65;
+  will-change: auto !important;
+}
+html.perf-potato .noise {
+  display: none !important;
+}
+html.perf-potato .bg-watermark svg {
+  filter: none !important;
+}
+html.perf-potato .liquid-glass,
+html.perf-potato .pill-btn,
+html.perf-potato .icon-btn,
+html.perf-potato .primary-btn,
+html.perf-potato .secondary-btn,
+html.perf-potato .categories,
+html.perf-potato .search,
+html.perf-potato .select,
+html.perf-potato .textarea,
+html.perf-potato .modal,
+html.perf-potato .modal-backdrop,
+html.perf-potato .toast,
+html.perf-potato .feedback-thanks-bubble,
+html.perf-potato .product-label,
+html.perf-potato .heart {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  transition: none !important;
+}
+html.perf-potato .liquid-glass {
+  background: rgba(18, 20, 38, 0.92);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+html.perf-potato .modal-backdrop {
+  background: rgba(5, 6, 15, 0.9);
+}
+html.perf-potato .modal {
+  background: #14172b;
+  animation: none !important;
+}
+html.perf-potato .hero-pack-stage,
+html.perf-potato .orbit,
+html.perf-potato .orbit-bubble-spinner,
+html.perf-potato .bubble-counter-spin,
+html.perf-potato .modal-pack-wrap,
+html.perf-potato .neon-particle {
+  animation: none !important;
+  will-change: auto !important;
+}
+html.perf-potato .pack-visual,
+html.perf-potato .hero-pack-stage,
+html.perf-potato .modal-pack-wrap,
+html.perf-potato .product::after {
+  filter: none !important;
+}
+html.perf-potato .product::after {
+  display: none !important;
+}
+html.perf-potato .product:hover,
+html.perf-potato .pill-btn:hover,
+html.perf-potato .icon-btn:hover,
+html.perf-potato .secondary-btn:hover,
+html.perf-potato .primary-btn:hover {
+  transform: none !important;
+}
+</style>
+</head>
+<body>
+
+<!-- Background layers -->
+<div class="aurora"></div>
+<div class="bg-watermark" aria-hidden="true">
+  <svg viewBox="0 0 1440 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="wmGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#a78bfa"/>
+        <stop offset="50%" stop-color="#ff6eb4"/>
+        <stop offset="100%" stop-color="#5ce1e6"/>
+      </linearGradient>
+    </defs>
+    <rect x="40" y="34" width="1360" height="212" rx="52" stroke="url(#wmGrad)" stroke-width="2.2" stroke-opacity="0.62"/>
+    <text x="720" y="172" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="900" font-size="116" letter-spacing="14" fill="url(#wmGrad)" fill-opacity="0.14" stroke="url(#wmGrad)" stroke-width="2" stroke-opacity="0.65">FARKETMEZZ</text>
+  </svg>
+</div>
+<div class="noise"></div>
+
+<!-- Top navigation bar -->
+<header>
+  <div class="container nav liquid-glass">
+    <a href="#" class="logo" onclick="resetAllFilters(event)">
+      <div class="logo-mark" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="logoEmblemGrad" x1="3" y1="3" x2="25" y2="25" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ff8ac4"/>
+              <stop offset="52%" stop-color="#b79cff"/>
+              <stop offset="100%" stop-color="#67e8f9"/>
+            </linearGradient>
+          </defs>
+          <path d="M5.5 11.5H22.5L20.6 22.2C20.4 23.2 19.5 24 18.4 24H9.6C8.5 24 7.6 23.2 7.4 22.2L5.5 11.5Z" stroke="url(#logoEmblemGrad)" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M9.2 11.5L12 5.2M18.8 11.5L16 5.2" stroke="url(#logoEmblemGrad)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M11.6 14.5H16.8M11.6 14.5V20.5M11.6 17.5H15.4" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <span>FARKETMEZZ</span>
+    </a>
+    <div class="nav-right">
+      <button class="pill-btn" id="favNavBtn" onclick="toggleFavoritesShelf()" title="Favorilerim Bölmesini Aç/Kapat">
+        <span>♥</span> <span class="btn-label">Favorilerim</span> <b id="favCount">0</b>
+      </button>
+      <button class="pill-btn" id="cartNavBtn" onclick="toggleCartShelf()" title="Sepetim Bölmesini Aç/Kapat">
+        <span>🛒</span> <span class="btn-label">Sepetim</span> <b id="cartCount">0</b>
+      </button>
+      <button class="icon-btn" title="Rastgele Ürün Öner" aria-label="Rastgele Ürün Öner" onclick="randomSnack(true)">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line>
+          <polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line>
+          <line x1="4" y1="4" x2="9" y2="9"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Hero section -->
+  <section class="hero">
+    <div>
+      <div class="eyebrow">FARKETMEZZ -BANA BİR ŞEY ÖNER</div>
+      <h1>NE YESEK?<br><span>FARKETMEZZ -BANA BİR ŞEY ÖNER.</span></h1>
+      <p>Türkiye marketlerindeki atıştırmalık ve içecek çeşitlerini incele; Migros, CarrefourSA, A101 ve ŞOK raflarındaki normal raf fiyatlarını karşılaştır ve en ucuz seçeneği tek bakışta gör.</p>
+      <div class="hero-actions">
+        <button class="primary-btn" onclick="scrollToSection('catalog')">Kataloğu İncele ↘</button>
+        <button class="secondary-btn" onclick="randomSnack(true)">Kararsızım, Sen Seç</button>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="basket-orbit-track" id="basketOrbitTrack">
+        <div class="orbit"></div>
+        <div class="hero-pack-stage" id="heroPackStage"></div>
+        <div class="orbit-bubble-spinner" aria-label="Dönen Kategori Baloncukları">
+          <div class="orbit-slot orbit-slot-snack">
+            <span class="bubble-pill bubble-snack bubble-counter-spin">✦ Abur Cubur</span>
+          </div>
+          <div class="orbit-slot orbit-slot-food">
+            <span class="bubble-pill bubble-food bubble-counter-spin">✦ Yiyecek İçecek</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick random suggestion bar -->
+  <section class="quick-discovery liquid-glass liquid-glass-hover" id="quickDiscovery">
+    <div class="discovery-info">
+      <div class="discovery-preview-pack" id="quickDiscoveryPack"></div>
+      <div class="discovery-text">
+        <div class="eyebrow">✦ KARARSIZLARA ÖZEL SÜRPRİZ</div>
+        <h2 id="quickDiscoveryTitle">Bugün ne atıştırsak veya içsek?</h2>
+        <p id="quickDiscoveryDesc">Tek dokunuşla marketlerdeki atıştırmalık ve içecekler arasından sana özel bir öneri getirelim.</p>
+      </div>
+    </div>
+    <div class="discovery-actions">
+      <button class="secondary-btn" id="quickInspectBtn" onclick="openCurrentQuickSnack()" style="display:none">Detayı Gör</button>
+      <button class="primary-btn" onclick="cycleQuickSnack()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 2v6h-6"></path><path d="M3 12a9 9 0 0 1 15-6.7L21 8"></path>
+          <path d="M3 22v-6h6"></path><path d="M21 12a9 9 0 0 1-15 6.7L3 16"></path>
+        </svg>
+        <span id="quickPickBtnText">Bana Bir Şey Öner</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Statistics strip -->
+  <section class="stats">
+    <div class="stat liquid-glass liquid-glass-hover"><strong id="statProducts">0</strong><span>ÜRÜN ÇEŞİDİ</span></div>
+    <div class="stat liquid-glass liquid-glass-hover"><strong id="statBrands">0</strong><span>MARKA</span></div>
+    <div class="stat liquid-glass liquid-glass-hover"><strong id="statCategories">0</strong><span>KATEGORİ</span></div>
+    <div class="stat liquid-glass liquid-glass-hover"><strong id="statFavorites">0</strong><span>FAVORİM</span></div>
+  </section>
+
+  <!-- Catalog section -->
+  <section id="catalog">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">MİGROS · CARREFOURSA · A101 · ŞOK</div>
+        <h2>Atıştırmalık ve İçecek Kataloğu</h2>
+        <p>Kartlarda en ucuz market normal raf fiyatı gösterilir; tüm marketlerin detayı için karta tıklayabilirsin.</p>
+      </div>
+      <span class="brand-chip" id="resultCount">0 ürün</span>
+    </div>
+
+    <div class="categories" id="categories"></div>
+
+    <!-- Favorites shelf -->
+    <section class="shelf-panel liquid-glass" id="favoritesShelf" style="display:none" aria-label="Favorilerim">
+      <div class="shelf-header">
+        <div>
+          <div class="eyebrow">♥ FAVORİLERİM</div>
+          <h3>Bu Cihaza Özel Favorilerin</h3>
+        </div>
+        <button class="pill-btn" onclick="toggleFavoritesShelf()">Kapat ✕</button>
+      </div>
+      <div id="favoritesShelfContent"></div>
+    </section>
+
+    <!-- Cart shelf -->
+    <section class="shelf-panel liquid-glass" id="cartShelf" style="display:none" aria-label="Sepetim">
+      <div class="shelf-header">
+        <div>
+          <div class="eyebrow">🛒 SEPETİM</div>
+          <h3>Sepetindeki Ürünler</h3>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button class="pill-btn" id="clearCartShelfBtn" onclick="clearCart()" style="display:none">Sepeti Temizle</button>
+          <button class="pill-btn" onclick="toggleCartShelf()">Kapat ✕</button>
+        </div>
+      </div>
+      <div id="cartShelfContent"></div>
+    </section>
+
+    <div class="toolbar">
+      <div class="search-wrap">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input class="search" id="search" type="search" placeholder="Ürün, marka veya market ara..." oninput="scheduleRenderProducts()">
+      </div>
+      <select class="select" id="marketFilter" aria-label="Market Filtresi" onchange="renderProducts()">
+        <option value="">Tüm Marketler</option>
+        <option value="Migros">Migros'ta Bulunanlar</option>
+        <option value="CarrefourSA">CarrefourSA'da Bulunanlar</option>
+        <option value="A101">A101'de Bulunanlar</option>
+        <option value="ŞOK">ŞOK'ta Bulunanlar</option>
+      </select>
+      <select class="select" id="brandFilter" aria-label="Marka Filtresi" onchange="renderProducts()">
+        <option value="">Tüm Markalar</option>
+      </select>
+      <select class="select" id="sortFilter" aria-label="Sıralama" onchange="renderProducts()">
+        <option value="default">Sıralama: Varsayılan</option>
+        <option value="cheapest">En Ucuz Raf Fiyatına Göre</option>
+        <option value="gap">Market Fiyat Farkı (En Çok)</option>
+        <option value="az">İsim: A → Z</option>
+        <option value="brand">Markaya Göre</option>
+      </select>
+    </div>
+
+    <div class="product-grid" id="productGrid"></div>
+  </section>
+
+  <!-- Feedback section -->
+  <section class="feedback-section" id="feedbackSection">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">GÖRÜŞ &amp; GERİ BİLDİRİM</div>
+        <h2>SİZLERİN GERİ BİLDİRİMLERİ</h2>
+        <p>Eksik gördüğün ürünleri, normal raf fiyatlarını veya geliştirme fikirlerini ilet.</p>
+      </div>
+    </div>
+    <div class="feedback-box liquid-glass liquid-glass-hover">
+      <form class="feedback-form" onsubmit="submitFeedback(event)">
+        <div class="feedback-row-2">
+          <label>Tür
+            <select class="select" id="fbType">
+              <option value="Öneri">Öneri</option>
+              <option value="Şikayet">Şikayet</option>
+              <option value="Ürün / Market Fiyat Bilgisi">Ürün / Market Fiyat Bilgisi</option>
+            </select>
+          </label>
+          <label>Adın veya Takma Adın (İsteğe Bağlı)
+            <input class="search" style="padding-left:15px" id="fbName" placeholder="Örn. Emir, Zeynep...">
+          </label>
+        </div>
+        <label>Mesajın
+          <textarea class="textarea" id="fbMessage" placeholder="Şikayetini veya önerini buraya yaz..."></textarea>
+        </label>
+        <button type="submit" class="primary-btn">Gönder</button>
+      </form>
+      <div class="feedback-side">
+        <div class="eyebrow">SİZLERİN GERİ BİLDİRİMLERİ</div>
+        <h3>Gönderilen Notlar (<span id="fbSavedCount">0</span>)</h3>
+        <p>Gönderdiğin geri bildirimler kaydedilir ve katalog güncellemelerinde değerlendirilir.</p>
+        <div class="feedback-list" id="feedbackList"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">FARKETMEZZ · FARKETMEZZ -BANA BİR ŞEY ÖNER · ✦</div>
+</footer>
+
+<!-- Product detail modal -->
+<div class="modal-backdrop" id="detailBackdrop" onclick="backdropClose(event,'detailBackdrop')">
+  <div class="modal">
+    <button class="close" onclick="closeModal('detailBackdrop')" aria-label="Kapat">✕</button>
+    <div id="detailContent"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="feedback-thanks-bubble" id="feedbackThanksBubble" role="status" aria-live="polite">
+  <span>✦</span>
+  <span>Geri bildiriminiz bizim için çok önemli, teşekkür ederiz!</span>
+</div>
+
+<script>
+const isLowPowerDevice = document.documentElement.classList.contains("perf-potato") ||
+  document.documentElement.classList.contains("device-iphone-8-plus");
+
+const categoryInfo = [
+  { name: "Cips & Tuzlu", code: "CİPS" },
+  { name: "Çikolata & Gofret", code: "ÇİKOLATA" },
+  { name: "Bisküvi & Kek", code: "BİSKÜVİ" },
+  { name: "Şekerleme & Sakız", code: "ŞEKER" },
+  { name: "Kuruyemiş", code: "KURUYEMİŞ" },
+  { name: "Dondurma", code: "DONDURMA" },
+  { name: "İçecekler", code: "İÇECEK" }
+];
+
+const MARKET_KEYS = ["Migros", "CarrefourSA", "A101", "ŞOK"];
+const isMobileViewport = () => window.matchMedia("(max-width: 768px)").matches;
+
+function makePrices(migros, carrefour, a101, sok) {
+  return { Migros: migros, CarrefourSA: carrefour, A101: a101, "ŞOK": sok };
+}
+
+function getAvailableMarkets(prices) {
+  return MARKET_KEYS.filter(m => typeof prices[m] === "number" && !Number.isNaN(prices[m]));
+}
+
+function formatTL(val) {
+  if (typeof val !== "number" || Number.isNaN(val)) return "—";
+  return `${val.toFixed(2).replace(".", ",")} TL`;
+}
+
+function getPriceStats(prices) {
+  const entries = MARKET_KEYS
+    .filter(m => typeof prices[m] === "number")
+    .map(m => ({ market: m, price: prices[m] }));
+  if (!entries.length) return { min: null, max: null, cheapest: [], priciest: [], spread: 0 };
+  const minVal = Math.min(...entries.map(e => e.price));
+  const maxVal = Math.max(...entries.map(e => e.price));
+  return {
+    min: minVal,
+    max: maxVal,
+    cheapest: entries.filter(e => e.price === minVal).map(e => e.market),
+    priciest: entries.length > 1 ? entries.filter(e => e.price === maxVal).map(e => e.market) : [],
+    spread: Number((maxVal - minVal).toFixed(2))
+  };
+}
+
+const rawProducts = [
+  // CİPS & TUZLU
+  { id: "cips-1", cat: "Cips & Tuzlu", brand: "Lay's", name: "Lay's Klasik Patates Cipsi", packStyle: "pillow-wave", colors: ["#facc15", "#b45309", "#fef08a"], prices: makePrices(74.50, 72.90, 67.50, 68.00), desc: "İnce dilimli klasik patates cipsi." },
+  { id: "cips-2", cat: "Cips & Tuzlu", brand: "Lay's", name: "Lay's Yoğurt ve Mevsim Yeşillikleri", packStyle: "pillow-stripe", colors: ["#84cc16", "#365314", "#ecfccb"], prices: makePrices(74.50, 72.90, 67.50, 68.00), desc: "Yoğurt ve yeşillik aromalı patates cipsi." },
+  { id: "cips-3", cat: "Cips & Tuzlu", brand: "Lay's", name: "Lay's Tatlı ve Acı Bal", packStyle: "pillow-badge", colors: ["#f59e0b", "#78350f", "#fde68a"], prices: makePrices(76.00, 74.50, null, 71.00), desc: "Tatlı ve acı bal çeşnili patates cipsi." },
+  { id: "cips-4", cat: "Cips & Tuzlu", brand: "Lay's", name: "Lay's Baharatlı", packStyle: "pillow-grid", colors: ["#ea580c", "#7c2d12", "#fed7aa"], prices: makePrices(76.00, 74.50, 69.50, 70.00), desc: "Baharat aromalı patates cipsi." },
+  { id: "cips-5", cat: "Cips & Tuzlu", brand: "Lay's", name: "Lay's Fırından Klasik", packStyle: "gusset-arch", colors: ["#d97706", "#451a03", "#fef08a"], prices: makePrices(78.00, 76.50, null, 73.50), desc: "Fırınlanmış patates atıştırmalığı." },
+  { id: "cips-6", cat: "Cips & Tuzlu", brand: "Lay's", name: "Lay's Fırından Izgara Sebze", packStyle: "gusset-wave", colors: ["#22c55e", "#14532d", "#bbf7d0"], prices: makePrices(78.00, 76.50, null, 73.50), desc: "Izgara sebze aromalı fırın cipsi." },
+  { id: "cips-7", cat: "Cips & Tuzlu", brand: "Lay's", name: "Lay's Kaşık Cips Klasik", packStyle: "pillow-ring", colors: ["#eab308", "#713f12", "#fef9c3"], prices: makePrices(79.50, 78.00, 72.50, 73.00), desc: "Daldırma soslara uygun kaşık formlu cips." },
+  { id: "cips-8", cat: "Cips & Tuzlu", brand: "Lay's", name: "Lay's Kaşık Cips Yoğurt ve Mevsim Yeşillikli", packStyle: "pillow-band", colors: ["#65a30d", "#1a2e05", "#d9f99d"], prices: makePrices(79.50, 78.00, 72.50, 73.00), desc: "Yoğurt ve yeşillik aromalı kaşık cips." },
+
+  { id: "cips-9", cat: "Cips & Tuzlu", brand: "Ruffles", name: "Ruffles Orijinal Dalgalı Cips", packStyle: "pillow-wave", colors: ["#2563eb", "#172554", "#93c5fd"], prices: makePrices(74.50, 72.90, 67.50, 68.00), desc: "Kalın dalgalı kesim klasik patates cipsi." },
+  { id: "cips-10", cat: "Cips & Tuzlu", brand: "Ruffles", name: "Ruffles Ketçap", packStyle: "pillow-stripe", colors: ["#e11d48", "#881337", "#fecdd3"], prices: makePrices(74.50, 72.90, 67.50, 68.00), desc: "Ketçap aromalı dalgalı patates cipsi." },
+  { id: "cips-11", cat: "Cips & Tuzlu", brand: "Ruffles", name: "Ruffles Peynir ve Soğan", packStyle: "pillow-badge", colors: ["#1d4ed8", "#1e3a8a", "#fde047"], prices: makePrices(74.50, 72.90, 67.50, 68.00), desc: "Peynir ve soğan aromalı dalgalı cips." },
+
+  { id: "cips-12", cat: "Cips & Tuzlu", brand: "Patos", name: "Patos Acı Baharatlı Mısır Cipsi", packStyle: "gusset-arch", colors: ["#dc2626", "#450a0a", "#fca5a5"], prices: makePrices(59.00, 57.50, 52.50, 53.00), desc: "Acı baharatlı mısır cipsi." },
+  { id: "cips-13", cat: "Cips & Tuzlu", brand: "Patos", name: "Patos Taco Baharatlı Mısır Cipsi", packStyle: "gusset-wave", colors: ["#ea580c", "#431407", "#fdba74"], prices: makePrices(59.00, 57.50, 52.50, 53.00), desc: "Taco baharatlı mısır cipsi." },
+  { id: "cips-14", cat: "Cips & Tuzlu", brand: "Patos", name: "Patos Rolls Acılı Mısır Çerezi", packStyle: "pillow-ring", colors: ["#b91c1c", "#290505", "#fde68a"], prices: makePrices(62.00, 60.50, 55.50, 56.00), desc: "Rulo formlu acılı mısır çerezi." },
+
+  { id: "cips-15", cat: "Cips & Tuzlu", brand: "Çerezza", name: "Çerezza Süt Mısır", packStyle: "pillow-band", colors: ["#f97316", "#7c2d12", "#fed7aa"], prices: makePrices(58.50, 57.00, 52.00, 52.50), desc: "Süt mısır aromalı çıtır mısır cipsi." },
+  { id: "cips-16", cat: "Cips & Tuzlu", brand: "Çerezza", name: "Çerezza Peynirli Mısır Cipsi", packStyle: "pillow-grid", colors: ["#eab308", "#713f12", "#fef9c3"], prices: makePrices(58.50, 57.00, 52.00, 52.50), desc: "Peynir aromalı çıtır mısır cipsi." },
+  { id: "cips-17", cat: "Cips & Tuzlu", brand: "Çerezza", name: "Çerezza Popcorn Patlamış Mısır", packStyle: "gusset-arch", colors: ["#f59e0b", "#78350f", "#fef08a"], prices: makePrices(48.00, 46.50, 42.50, 43.00), desc: "Tuzlu patlamış mısır atıştırmalığı." },
+
+  { id: "cips-18", cat: "Cips & Tuzlu", brand: "Cheetos", name: "Cheetos Peynirli Mısır Çerezi", packStyle: "pillow-wave", colors: ["#fb923c", "#7c2d12", "#fef3c7"], prices: makePrices(61.00, 59.50, 54.50, 55.00), desc: "Peynir aromalı mısır çerezi." },
+  { id: "cips-19", cat: "Cips & Tuzlu", brand: "Cheetos", name: "Cheetos Fıstıklı Mısır Çerezi", packStyle: "pillow-stripe", colors: ["#ea580c", "#431407", "#fde68a"], prices: makePrices(61.00, 59.50, 54.50, 55.00), desc: "Yer fıstıklı mısır çerezi." },
+
+  { id: "cips-20", cat: "Cips & Tuzlu", brand: "Cipso", name: "Cipso Tırtıklı Peynir ve Soğan Cipsi", packStyle: "pillow-badge", colors: ["#16a34a", "#052e16", "#bbf7d0"], prices: makePrices(59.50, 58.00, 54.00, 54.50), desc: "Tırtıklı kesim peynir ve soğan aromalı cips." },
+  { id: "cips-21", cat: "Cips & Tuzlu", brand: "Cipso", name: "Cipso Tube Sade Patates Cipsi", packStyle: "can-slim", colors: ["#ef4444", "#7f1d1d", "#fecaca"], prices: makePrices(105.00, 102.00, 96.50, 98.00), desc: "Kutu formunda sade patates cipsi." },
+  { id: "cips-22", cat: "Cips & Tuzlu", brand: "Cipso", name: "Cipso Tube Közde Paprika Cipsi", packStyle: "can-ribbed", colors: ["#dc2626", "#450a0a", "#fde047"], prices: makePrices(105.00, 102.00, 96.50, 98.00), desc: "Kutu formunda közde paprika aromalı cips." },
+
+  { id: "cips-23", cat: "Cips & Tuzlu", brand: "Eti", name: "Eti Gong Mısır Patlağı", packStyle: "gusset-wave", colors: ["#d97706", "#451a03", "#fde68a"], prices: makePrices(60.00, 58.50, 53.50, 54.00), desc: "Tuzlu çıtır mısır patlağı." },
+  { id: "cips-24", cat: "Cips & Tuzlu", brand: "Züber", name: "Züber Noutos Kajun Baharatlı Nohut Cipsi", packStyle: "gusset-arch", colors: ["#c2410c", "#431407", "#fed7aa"], prices: makePrices(89.50, 87.00, null, 82.50), desc: "Kajun baharatlı nohut cipsi." },
+  { id: "cips-25", cat: "Cips & Tuzlu", brand: "Züber", name: "Züber Noutos Ekşi Krema ve Soğan Nohut Cipsi", packStyle: "pillow-band", colors: ["#0d9488", "#134e4a", "#99f6e4"], prices: makePrices(89.50, 87.00, null, 82.50), desc: "Ekşi krema ve soğanlı nohut cipsi." },
+  { id: "cips-26", cat: "Cips & Tuzlu", brand: "Migros", name: "Migros Yoğurt ve Mevsim Yeşillikli Patates Cipsi", packStyle: "pillow-grid", colors: ["#10b981", "#064e3b", "#a7f3d0"], prices: makePrices(43.00, null, null, null), desc: "Migros mağazalarında satılan patates cipsi." },
+  { id: "cips-27", cat: "Cips & Tuzlu", brand: "Migros", name: "Migros Ekstra Trüf Mantarı ve Karabiber Cipsi", packStyle: "pillow-ring", colors: ["#475569", "#0f172a", "#e2e8f0"], prices: makePrices(60.50, null, null, null), desc: "Migros mağazalarında satılan trüf ve karabiberli cips." },
+
+  // ÇİKOLATA & GOFRET
+  { id: "cik-1", cat: "Çikolata & Gofret", brand: "Ülker", name: "Ülker Çikolatalı Gofret Sütlü", packStyle: "bar-foil", colors: ["#dc2626", "#7f1d1d", "#fde047"], prices: makePrices(26.50, 25.90, 23.50, 23.90), desc: "Sütlü çikolata kaplı klasik gofret." },
+  { id: "cik-2", cat: "Çikolata & Gofret", brand: "Ülker", name: "Ülker Çikolatalı Gofret Bitter", packStyle: "bar-ribbed", colors: ["#991b1b", "#290505", "#fca5a5"], prices: makePrices(27.50, 26.90, 24.50, 24.90), desc: "Bitter çikolata kaplı gofret." },
+  { id: "cik-3", cat: "Çikolata & Gofret", brand: "Ülker", name: "Ülker Albeni", packStyle: "bar-twist", colors: ["#d97706", "#451a03", "#fde68a"], prices: makePrices(31.50, 30.90, 28.50, 28.90), desc: "Karamel ve bisküvili sütlü çikolata bar." },
+  { id: "cik-4", cat: "Çikolata & Gofret", brand: "Ülker", name: "Ülker Metro", packStyle: "bar-notch", colors: ["#b45309", "#290d04", "#fef08a"], prices: makePrices(32.50, 31.90, 29.50, 29.90), desc: "Nuga ve karamelli çikolata kaplı bar." },
+  { id: "cik-5", cat: "Çikolata & Gofret", brand: "Ülker", name: "Ülker Dido Sütlü", packStyle: "bar-foil", colors: ["#9333ea", "#3b0764", "#e9d5ff"], prices: makePrices(34.00, 33.00, 30.50, 31.00), desc: "Gofret parçacıklı sütlü çikolata bar." },
+  { id: "cik-6", cat: "Çikolata & Gofret", brand: "Ülker", name: "Ülker Sütlü Tablet Çikolata", packStyle: "tablet-squares", colors: ["#7c3aed", "#2e1065", "#ddd6fe"], prices: makePrices(78.00, 76.50, 71.00, 72.50), desc: "Klasik sütlü tablet çikolata." },
+  { id: "cik-7", cat: "Çikolata & Gofret", brand: "Ülker", name: "Ülker Antep Fıstıklı Tablet Çikolata", packStyle: "tablet-crest", colors: ["#16a34a", "#052e16", "#bbf7d0"], prices: makePrices(118.00, 115.00, 108.00, 109.50), desc: "Antep fıstıklı tablet çikolata." },
+  { id: "cik-8", cat: "Çikolata & Gofret", brand: "Ülker", name: "Ülker Bütün Fındıklı Tablet Çikolata", packStyle: "tablet-ribbon", colors: ["#a855f7", "#3b0764", "#fde68a"], prices: makePrices(104.00, 102.00, 95.00, 96.50), desc: "Bütün fındıklı tablet çikolata." },
+
+  { id: "cik-9", cat: "Çikolata & Gofret", brand: "Eti", name: "Eti Karam Gurme Bitter", packStyle: "bar-notch", colors: ["#1e1b4b", "#09090b", "#c084fc"], prices: makePrices(38.00, 37.50, 34.50, 35.00), desc: "Bitter çikolatalı gofret bar." },
+  { id: "cik-10", cat: "Çikolata & Gofret", brand: "Eti", name: "Eti Karam Gurme Antep Fıstıklı", packStyle: "bar-ribbed", colors: ["#047857", "#022c22", "#6ee7b7"], prices: makePrices(44.00, 43.00, null, 40.50), desc: "Antep fıstıklı bitter çikolatalı bar." },
+  { id: "cik-11", cat: "Çikolata & Gofret", brand: "Eti", name: "Eti Canga Yer Fıstıklı", packStyle: "bar-twist", colors: ["#ea580c", "#431407", "#fdba74"], prices: makePrices(33.50, 32.90, 30.00, 30.50), desc: "Yer fıstıklı çikolata kaplı bar." },
+  { id: "cik-12", cat: "Çikolata & Gofret", brand: "Eti", name: "Eti Maximus Nuga Bar", packStyle: "bar-foil", colors: ["#be123c", "#4c0519", "#fecdd3"], prices: makePrices(34.50, 33.50, 30.90, 31.50), desc: "Nugalı çikolata bar." },
+  { id: "cik-13", cat: "Çikolata & Gofret", brand: "Eti", name: "Eti Hoşbeş Fındık Kremalı", packStyle: "wafer-clean", colors: ["#db2777", "#500724", "#fbcfe8"], prices: makePrices(42.00, 41.00, 37.50, 38.00), desc: "Fındık kremalı gofret." },
+  { id: "cik-14", cat: "Çikolata & Gofret", brand: "Eti", name: "Eti Hoşbeş Çilekli", packStyle: "wafer-arch", colors: ["#f43f5e", "#4c0519", "#fda4af"], prices: makePrices(42.00, 41.00, 37.50, 38.00), desc: "Çilek kremalı gofret." },
+  { id: "cik-15", cat: "Çikolata & Gofret", brand: "Eti", name: "Eti Bidolu Kakaolu Gofret", packStyle: "wafer-clean", colors: ["#78350f", "#290d04", "#fde68a"], prices: makePrices(24.00, 23.50, 21.00, 21.50), desc: "Kakao kremalı tekli gofret." },
+
+  { id: "cik-16", cat: "Çikolata & Gofret", brand: "Nestlé", name: "Nestlé Damak Antep Fıstıklı", packStyle: "tablet-crest", colors: ["#059669", "#022c22", "#6ee7b7"], prices: makePrices(124.00, 121.00, null, 114.00), desc: "Antep fıstıklı sütlü tablet çikolata." },
+  { id: "cik-17", cat: "Çikolata & Gofret", brand: "Nestlé", name: "Nestlé KitKat Sütlü Çikolatalı Gofret", packStyle: "bar-notch", colors: ["#dc2626", "#450a0a", "#ffffff"], prices: makePrices(39.00, 38.00, null, 35.50), desc: "Çıtır gofretli sütlü çikolata." },
+
+  { id: "cik-18", cat: "Çikolata & Gofret", brand: "Milka", name: "Milka Alpler Sütlü Çikolata", packStyle: "tablet-squares", colors: ["#8b5cf6", "#2e1065", "#e9d5ff"], prices: makePrices(112.00, 109.50, null, 102.00), desc: "Sütlü tablet çikolata." },
+  { id: "cik-19", cat: "Çikolata & Gofret", brand: "Milka", name: "Milka Çilekli Tablet Çikolata", packStyle: "tablet-ribbon", colors: ["#a855f7", "#4c0519", "#fbcfe8"], prices: makePrices(115.00, 112.00, null, 105.00), desc: "Çilek dolgulu sütlü tablet çikolata." },
+  { id: "cik-20", cat: "Çikolata & Gofret", brand: "Milka", name: "Milka Bütün Fındıklı Tablet Çikolata", packStyle: "tablet-crest", colors: ["#6d28d9", "#290d04", "#fde68a"], prices: makePrices(122.00, 119.00, null, 112.00), desc: "Bütün fındıklı sütlü tablet çikolata." },
+
+  { id: "cik-21", cat: "Çikolata & Gofret", brand: "Kahve Dünyası", name: "Kahve Dünyası Gofrik Antep Fıstıklı", packStyle: "wafer-arch", colors: ["#15803d", "#052e16", "#bbf7d0"], prices: makePrices(165.00, 162.00, 145.00, null), desc: "Antep fıstıklı küp gofret." },
+
+  // BİSKÜVİ & KEK
+  { id: "bis-1", cat: "Bisküvi & Kek", brand: "Eti", name: "Eti Cin", packStyle: "biscuit-round", colors: ["#e11d48", "#4c0519", "#fda4af"], prices: makePrices(34.50, 33.90, 31.00, 31.50), desc: "Portakal jöleli bisküvi." },
+  { id: "bis-2", cat: "Bisküvi & Kek", brand: "Eti", name: "Eti Burçak Klasik", packStyle: "biscuit-stack", colors: ["#d97706", "#451a03", "#fef08a"], prices: makePrices(46.00, 44.90, 41.50, 42.00), desc: "Tam buğdaylı klasik bisküvi." },
+  { id: "bis-3", cat: "Bisküvi & Kek", brand: "Eti", name: "Eti Tutku Kakao Kremalı", packStyle: "biscuit-round", colors: ["#92400e", "#290d04", "#fed7aa"], prices: makePrices(33.00, 32.00, 29.50, 30.00), desc: "Kakao kremalı bisküvi." },
+  { id: "bis-4", cat: "Bisküvi & Kek", brand: "Eti", name: "Eti Nero Kakaolu Kremalı Bisküvi", packStyle: "biscuit-stack", colors: ["#1e293b", "#090d16", "#94a3b8"], prices: makePrices(49.00, 47.50, 44.00, 44.50), desc: "Kakaolu kremalı sandviç bisküvi." },
+  { id: "bis-5", cat: "Bisküvi & Kek", brand: "Eti", name: "Eti Popkek Çikolatalı", packStyle: "cake-dome", colors: ["#7e22ce", "#2e1065", "#f0abfc"], prices: makePrices(22.50, 21.90, 19.90, 20.50), desc: "Çikolata soslu kek." },
+  { id: "bis-6", cat: "Bisküvi & Kek", brand: "Eti", name: "Eti Popkek Muzlu", packStyle: "cake-stripe", colors: ["#eab308", "#422006", "#fef08a"], prices: makePrices(22.50, 21.90, 19.90, 20.50), desc: "Muz kremalı kek." },
+  { id: "bis-7", cat: "Bisküvi & Kek", brand: "Eti", name: "Eti Browni Intense", packStyle: "cake-dome", colors: ["#7f1d1d", "#290505", "#fca5a5"], prices: makePrices(24.50, 23.90, 21.50, 22.00), desc: "Yoğun kakaolu kek." },
+
+  { id: "bis-8", cat: "Bisküvi & Kek", brand: "Ülker", name: "Ülker Biskrem Kakaolu", packStyle: "biscuit-stack", colors: ["#2563eb", "#172554", "#bfdbfe"], prices: makePrices(48.50, 47.50, 44.00, 44.50), desc: "Çikolata dolgulu bisküvi." },
+  { id: "bis-9", cat: "Bisküvi & Kek", brand: "Ülker", name: "Ülker Saklıköy Sütlü Kremalı", packStyle: "biscuit-round", colors: ["#b45309", "#451a03", "#fde68a"], prices: makePrices(45.00, 44.00, 40.50, 41.00), desc: "Sütlü kremalı bisküvi." },
+  { id: "bis-10", cat: "Bisküvi & Kek", brand: "Ülker", name: "Ülker İkram Çikolatalı Bisküvi", packStyle: "biscuit-stack", colors: ["#dc2626", "#450a0a", "#fecaca"], prices: makePrices(38.00, 37.00, 34.00, 34.50), desc: "Çikolata kremalı bisküvi." },
+  { id: "bis-11", cat: "Bisküvi & Kek", brand: "Ülker", name: "Ülker Dankek Pöti Muffin Sade", packStyle: "cake-stripe", colors: ["#f59e0b", "#78350f", "#fef08a"], prices: makePrices(21.00, 20.50, 18.50, 19.00), desc: "Sade muffin kek." },
+
+  { id: "bis-12", cat: "Bisküvi & Kek", brand: "Torku", name: "Torku Karamelce Kremalı Bisküvi", packStyle: "biscuit-round", colors: ["#d97706", "#451a03", "#fde68a"], prices: makePrices(52.00, 50.90, 49.50, 48.00), desc: "Karamel kremalı bisküvi." },
+  { id: "bis-13", cat: "Bisküvi & Kek", brand: "Oreo", name: "Oreo Orijinal Sandviç Bisküvi", packStyle: "biscuit-stack", colors: ["#1d4ed8", "#090d26", "#93c5fd"], prices: makePrices(64.00, 62.50, null, 58.90), desc: "Vanilya kremalı kakaolu sandviç bisküvi." },
+
+  // ŞEKERLEME & SAKIZ
+  { id: "sek-1", cat: "Şekerleme & Sakız", brand: "Haribo", name: "Haribo Altın Ayıcık", packStyle: "candy-pouch", colors: ["#f59e0b", "#78350f", "#fef08a"], prices: makePrices(69.50, 68.00, 63.50, 64.00), desc: "Meyve aromalı yumuşak şeker." },
+  { id: "sek-2", cat: "Şekerleme & Sakız", brand: "Haribo", name: "Haribo Mix Yumuşak Şeker", packStyle: "candy-twist", colors: ["#ec4899", "#500724", "#fbcfe8"], prices: makePrices(78.00, 76.00, 75.00, 72.00), desc: "Karışık meyveli yumuşak şeker." },
+  { id: "sek-3", cat: "Şekerleme & Sakız", brand: "Bebeto", name: "Bebeto Ekşi Solucan", packStyle: "candy-pouch", colors: ["#db2777", "#4c0519", "#fda4af"], prices: makePrices(56.00, 54.90, 51.00, 51.50), desc: "Ekşi meyveli solucan yumuşak şeker." },
+  { id: "sek-4", cat: "Şekerleme & Sakız", brand: "Bebeto", name: "Bebeto Ekşi Yüzük", packStyle: "candy-twist", colors: ["#f43f5e", "#4c0519", "#fecdd3"], prices: makePrices(56.00, 54.90, 51.00, 51.50), desc: "Ekşi meyveli yüzük yumuşak şeker." },
+  { id: "sek-5", cat: "Şekerleme & Sakız", brand: "Bebeto", name: "Bebeto Karpuz Dilimleri", packStyle: "candy-pouch", colors: ["#16a34a", "#500724", "#fda4af"], prices: makePrices(57.00, 55.90, 52.00, 52.50), desc: "Karpuz aromalı ekşili yumuşak şeker." },
+  { id: "sek-6", cat: "Şekerleme & Sakız", brand: "Falım", name: "Falım Damla Sakızlı", packStyle: "gum-pack", colors: ["#06b6d4", "#164e63", "#cffafe"], prices: makePrices(24.50, 23.90, 21.50, 22.00), desc: "Damla sakızı aromalı sakız." },
+  { id: "sek-7", cat: "Şekerleme & Sakız", brand: "Vivident", name: "Vivident Extra Nane", packStyle: "gum-blister", colors: ["#10b981", "#064e3b", "#a7f3d0"], prices: makePrices(58.00, 56.50, 52.50, 53.00), desc: "Nane aromalı sakız." },
+  { id: "sek-8", cat: "Şekerleme & Sakız", brand: "Kent", name: "Kent Olips Mentol", packStyle: "candy-twist", colors: ["#3b82f6", "#1e3a8a", "#dbeafe"], prices: makePrices(36.00, 35.00, 32.50, 33.00), desc: "Mentollü sert şeker." },
+  { id: "sek-9", cat: "Şekerleme & Sakız", brand: "Kent", name: "Kent Tofita Çilek", packStyle: "candy-pouch", colors: ["#ec4899", "#500724", "#fbcfe8"], prices: makePrices(34.00, 33.50, 30.90, 31.50), desc: "Çilekli yumuşak karamel şeker." },
+
+  // KURUYEMİŞ
+  { id: "kur-1", cat: "Kuruyemiş", brand: "Tadım", name: "Tadım Siyah Ayçekirdeği", packStyle: "nuts-pouch", colors: ["#15803d", "#052e16", "#bbf7d0"], prices: makePrices(62.00, 60.50, 56.50, 57.50), desc: "Kavrulmuş siyah ayçekirdeği." },
+  { id: "kur-2", cat: "Kuruyemiş", brand: "Tadım", name: "Tadım Kavrulmuş Antep Fıstığı", packStyle: "nuts-window", colors: ["#65a30d", "#1a2e05", "#ecfccb"], prices: makePrices(185.00, 182.00, 172.00, 175.00), desc: "Kavrulmuş Antep fıstığı." },
+  { id: "kur-3", cat: "Kuruyemiş", brand: "Peyman", name: "Peyman Bahçeden Karışık", packStyle: "nuts-pouch", colors: ["#0d9488", "#134e4a", "#99f6e4"], prices: makePrices(134.00, 131.00, 124.00, 125.50), desc: "Karışık kuruyemiş paketi." },
+  { id: "kur-4", cat: "Kuruyemiş", brand: "Master Nut", name: "Master Nut Kabuklu Yer Fıstığı", packStyle: "nuts-window", colors: ["#ca8a04", "#422006", "#fef08a"], prices: makePrices(48.00, 46.50, 45.00, 44.00), desc: "Kabuklu kavrulmuş yer fıstığı." },
+
+  // DONDURMA
+  { id: "don-1", cat: "Dondurma", brand: "Magnum", name: "Magnum Badem", packStyle: "ice-stick", colors: ["#92400e", "#290d04", "#fde68a"], prices: makePrices(90.00, 89.00, null, 87.00), desc: "Bademli çikolata kaplı çubuk dondurma." },
+  { id: "don-2", cat: "Dondurma", brand: "Magnum", name: "Magnum Beyaz", packStyle: "ice-tub", colors: ["#e2e8f0", "#334155", "#fef08a"], prices: makePrices(90.00, 89.00, null, 87.00), desc: "Beyaz çikolata kaplı çubuk dondurma." },
+  { id: "don-3", cat: "Dondurma", brand: "Algida", name: "Algida Cornetto Classico", packStyle: "ice-cone", colors: ["#e11d48", "#4c0519", "#fecdd3"], prices: makePrices(52.00, 51.00, null, 50.00), desc: "Kakaolu külah dondurma." },
+  { id: "don-4", cat: "Dondurma", brand: "Algida", name: "Algida Twister", packStyle: "ice-stick", colors: ["#10b981", "#064e3b", "#fde047"], prices: makePrices(48.00, 47.00, null, 46.00), desc: "Burgu meyveli buz ve dondurma." },
+  { id: "don-5", cat: "Dondurma", brand: "Algida", name: "Algida Frigola", packStyle: "ice-cone", colors: ["#f43f5e", "#500724", "#fbcfe8"], prices: makePrices(42.00, 41.00, null, 40.00), desc: "Meyveli buzlu çubuk dondurma." },
+  { id: "don-6", cat: "Dondurma", brand: "Algida", name: "Algida Maraş Usulü Kesme Dondurma", packStyle: "ice-tub", colors: ["#d97706", "#451a03", "#fef3c7"], prices: makePrices(200.00, 195.00, null, 190.00), desc: "Maraş usulü kesme dondurma." },
+
+  // İÇECEKLER
+  { id: "ice-1", cat: "İçecekler", brand: "Pepsi", name: "Pepsi Klasik Kutu", packStyle: "can-slim", colors: ["#1d4ed8", "#172554", "#93c5fd"], prices: makePrices(46.00, 45.00, 42.00, 42.50), desc: "Klasik kola kutu içecek." },
+  { id: "ice-2", cat: "İçecekler", brand: "Pepsi", name: "Pepsi Zero Sugar Kutu", packStyle: "can-ribbed", colors: ["#0f172a", "#1e3a8a", "#38bdf8"], prices: makePrices(46.00, 45.00, 42.00, 42.50), desc: "Şekersiz kola kutu içecek." },
+  { id: "ice-3", cat: "İçecekler", brand: "Pepsi", name: "Pepsi Klasik Şişe", packStyle: "bottle-pet", colors: ["#2563eb", "#172554", "#bfdbfe"], prices: makePrices(67.00, 65.50, 61.50, 62.00), desc: "Klasik kola şişe içecek." },
+  { id: "ice-4", cat: "İçecekler", brand: "Fruko", name: "Fruko Gazoz", packStyle: "bottle-glass", colors: ["#22c55e", "#052e16", "#bbf7d0"], prices: makePrices(54.00, 52.50, 49.00, 49.50), desc: "Limon aromalı gazoz." },
+  { id: "ice-5", cat: "İçecekler", brand: "Uludağ", name: "Uludağ Gazoz", packStyle: "bottle-glass", colors: ["#10b981", "#064e3b", "#a7f3d0"], prices: makePrices(55.00, 53.50, 50.00, 50.50), desc: "Klasik gazoz." },
+  { id: "ice-6", cat: "İçecekler", brand: "Lipton Ice Tea", name: "Lipton Ice Tea Şeftali", packStyle: "bottle-pet", colors: ["#f97316", "#431407", "#fed7aa"], prices: makePrices(66.50, 65.00, 61.00, 61.50), desc: "Şeftali aromalı soğuk çay." },
+  { id: "ice-7", cat: "İçecekler", brand: "Lipton Ice Tea", name: "Lipton Ice Tea Limon", packStyle: "can-slim", colors: ["#eab308", "#365314", "#fef08a"], prices: makePrices(66.50, 65.00, 61.00, 61.50), desc: "Limon aromalı soğuk çay." },
+  { id: "ice-8", cat: "İçecekler", brand: "Fuse Tea", name: "Fuse Tea Şeftali Soğuk Çay", packStyle: "bottle-pet", colors: ["#ec4899", "#500724", "#fbcfe8"], prices: makePrices(66.00, 64.50, null, 61.00), desc: "Şeftali aromalı soğuk çay." },
+  { id: "ice-9", cat: "İçecekler", brand: "Fuse Tea", name: "Fuse Tea Karpuz Soğuk Çay", packStyle: "can-ribbed", colors: ["#f43f5e", "#4c0519", "#fda4af"], prices: makePrices(67.50, 66.00, null, 62.50), desc: "Karpuz aromalı soğuk çay." },
+  { id: "ice-10", cat: "İçecekler", brand: "Çaykur", name: "Didi Şeftali Soğuk Çay", packStyle: "bottle-pet", colors: ["#f59e0b", "#78350f", "#fef08a"], prices: makePrices(56.00, 54.50, 50.50, 51.00), desc: "Şeftali aromalı soğuk çay." },
+  { id: "ice-11", cat: "İçecekler", brand: "Red Bull", name: "Red Bull Enerji İçeceği", packStyle: "can-slim", colors: ["#2563eb", "#0f172a", "#38bdf8"], prices: makePrices(78.00, 76.50, null, 73.00), desc: "Klasik enerji içeceği." },
+  { id: "ice-12", cat: "İçecekler", brand: "Red Bull", name: "Red Bull Sugarfree", packStyle: "can-ribbed", colors: ["#0ea5e9", "#082f49", "#bae6fd"], prices: makePrices(78.00, 76.50, null, 73.00), desc: "Şekersiz enerji içeceği." },
+  { id: "ice-13", cat: "İçecekler", brand: "Monster Energy", name: "Monster Energy Original", packStyle: "can-ribbed", colors: ["#16a34a", "#052e16", "#86efac"], prices: makePrices(84.00, 82.00, 77.00, 78.50), desc: "Enerji içeceği." },
+  { id: "ice-14", cat: "İçecekler", brand: "Sütaş", name: "Sütaş Ayran Şişe", packStyle: "bottle-glass", colors: ["#0369a1", "#082f49", "#bae6fd"], prices: makePrices(54.00, 52.90, 48.50, 49.00), desc: "Şişe ayran." },
+  { id: "ice-15", cat: "İçecekler", brand: "Sütaş", name: "Sütaş Tam Yağlı Süt", packStyle: "carton-gable", colors: ["#0284c7", "#0c4a6e", "#e0f2fe"], prices: makePrices(49.50, 48.50, 44.50, 45.00), desc: "Tam yağlı kutu süt." },
+  { id: "ice-16", cat: "İçecekler", brand: "İçim", name: "İçim Tam Yağlı Süt", packStyle: "carton-spout", colors: ["#2563eb", "#172554", "#dbeafe"], prices: makePrices(48.90, 47.90, 43.90, 44.50), desc: "Tam yağlı süt." },
+  { id: "ice-17", cat: "İçecekler", brand: "Sek", name: "Sek Tam Yağlı Süt", packStyle: "carton-gable", colors: ["#06b6d4", "#164e63", "#cffafe"], prices: makePrices(49.00, 48.00, null, 44.90), desc: "Tam yağlı süt." },
+  { id: "ice-18", cat: "İçecekler", brand: "Pınar Kido", name: "Pınar Kido Kakaolu Süt", packStyle: "carton-spout", colors: ["#78350f", "#290d04", "#fde68a"], prices: makePrices(23.50, 22.90, 20.50, 21.00), desc: "Kakaolu süt." },
+  { id: "ice-19", cat: "İçecekler", brand: "Pınar Kido", name: "Pınar Kido Muzlu Süt", packStyle: "carton-gable", colors: ["#eab308", "#713f12", "#fef08a"], prices: makePrices(23.50, 22.90, 20.50, 21.00), desc: "Muzlu süt." },
+  { id: "ice-20", cat: "İçecekler", brand: "Pınar Kido", name: "Pınar Kido Çilekli Süt", packStyle: "carton-spout", colors: ["#ec4899", "#500724", "#fbcfe8"], prices: makePrices(23.50, 22.90, 20.50, 21.00), desc: "Çilekli süt." }
+];
+
+function deduplicateProducts(items) {
+  const seenIds = new Set();
+  const seenNames = new Set();
+  const result = [];
+  for (const item of items) {
+    const normName = item.name.trim().toLocaleLowerCase("tr");
+    if (seenIds.has(item.id) || seenNames.has(normName)) continue;
+    seenIds.add(item.id);
+    seenNames.add(normName);
+    result.push(item);
+  }
+  return result;
+}
+
+const products = deduplicateProducts(rawProducts);
+const productIndexById = new Map(products.map((p, idx) => [p.id, idx]));
+
+// Precompute price stats and lowercase search strings once for fast filtering & sorting on low-power devices
+const productMeta = new Map();
+for (const p of products) {
+  const stats = getPriceStats(p.prices);
+  const availMarkets = getAvailableMarkets(p.prices);
+  const cheapestText = stats.cheapest.length && stats.min !== null
+    ? `En ucuz: ${stats.cheapest[0]} ${formatTL(stats.min)}`
+    : "En ucuz: —";
+  const searchBlob = (
+    p.name + " " + p.brand + " " + p.cat + " " + availMarkets.join(" ") + " " + (p.desc || "")
+  ).toLocaleLowerCase("tr");
+  productMeta.set(p.id, {
+    stats,
+    availMarkets,
+    cheapestText,
+    searchBlob,
+    nameLower: p.name.toLocaleLowerCase("tr"),
+    brandLower: p.brand.toLocaleLowerCase("tr")
+  });
+}
+
+function getOrCreateDeviceId() {
+  try {
+    let id = localStorage.getItem("farketmezDeviceId");
+    if (!id) {
+      id = "dev_" + Math.random().toString(36).slice(2, 10) + "_" + Date.now().toString(36);
+      localStorage.setItem("farketmezDeviceId", id);
+    }
+    return id;
+  } catch (_) {
+    return "dev_session_fallback";
+  }
+}
+
+const DEVICE_ID = getOrCreateDeviceId();
+const FAVORITES_STORAGE_KEY = `farketmezFavorites_${DEVICE_ID}`;
+
+function loadDeviceFavorites() {
+  try {
+    const raw = localStorage.getItem(FAVORITES_STORAGE_KEY);
+    const parsed = JSON.parse(raw || "[]");
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (_) {
+    return [];
+  }
+}
+
+function saveDeviceFavorites(favArray) {
+  try {
+    localStorage.setItem(FAVORITES_STORAGE_KEY, JSON.stringify(favArray));
+  } catch (_) {}
+}
+
+let selectedCategory = "Tümü";
+let favorites = loadDeviceFavorites();
+let favoriteSet = new Set(favorites);
+let cartItems = (function() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem("farketmezCart") || "[]");
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (_) {
+    return [];
+  }
+})();
+let feedbackList = (function() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem("farketmezFeedback") || "[]");
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (_) {
+    return [];
+  }
+})();
+let favoritesShelfOpen = false;
+let cartShelfOpen = false;
+let currentQuickIndex = null;
+let toastTimer;
+let feedbackThanksTimer;
+let searchDebounceTimer;
+
+const domCache = Object.create(null);
+const $ = id => domCache[id] || (domCache[id] = document.getElementById(id));
+const unique = arr => [...new Set(arr)];
+
+function scrollToSection(id) {
+  const el = $(id);
+  if (!el) return;
+  el.scrollIntoView({ behavior: isLowPowerDevice ? "auto" : "smooth" });
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[c]));
+}
+
+function getPackagingSVG(product, uidSuffix = "") {
+  const c1 = (product.colors && product.colors[0]) || "#8b5cf6";
+  const c2 = (product.colors && product.colors[1]) || "#1e1b4b";
+  const accent = (product.colors && product.colors[2]) || "#fde047";
+  const safeId = `${product.id}_${uidSuffix}`.replace(/[^a-zA-Z0-9_]/g, "");
+  const gradId = `pk_${safeId}`;
+  const shineId = `sh_${safeId}`;
+  const patId = `pt_${safeId}`;
+  const brandShort = escapeHtml((product.brand || "MARKA").toUpperCase().slice(0, 11));
+  const nameShort = escapeHtml((product.name || "ÜRÜN").slice(0, 17));
+  const style = product.packStyle || "pillow-wave";
+
+  const defs = isLowPowerDevice
+    ? `<defs>
+      <linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="${c1}"/>
+        <stop offset="100%" stop-color="${c2}"/>
+      </linearGradient>
+    </defs>`
+    : `<defs>
+      <linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="${c1}"/>
+        <stop offset="100%" stop-color="${c2}"/>
+      </linearGradient>
+      <linearGradient id="${shineId}" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.34"/>
+        <stop offset="48%" stop-color="#ffffff" stop-opacity="0.04"/>
+        <stop offset="100%" stop-color="#000000" stop-opacity="0.28"/>
+      </linearGradient>
+      <pattern id="${patId}" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(24)">
+        <circle cx="3" cy="3" r="1.4" fill="${accent}" fill-opacity="0.32"/>
+      </pattern>
+    </defs>`;
+
+  const shineOverlay = (pathOrRect) => isLowPowerDevice ? "" : pathOrRect;
+
+  if (style === "pillow-wave" || style === "pillow-stripe" || style === "pillow-badge" || style === "pillow-grid" || style === "pillow-ring" || style === "pillow-band") {
+    const deco = style === "pillow-stripe"
+      ? `<path d="M24 62 H96 M24 72 H96 M24 82 H96" stroke="${accent}" stroke-width="2.2" stroke-opacity="0.45"/>`
+      : style === "pillow-badge"
+      ? `<polygon points="60,55 78,74 60,93 42,74" fill="${accent}" fill-opacity="0.24" stroke="${accent}" stroke-width="1.6"/>`
+      : style === "pillow-grid"
+      ? (isLowPowerDevice ? "" : `<rect x="25" y="25" width="70" height="90" fill="url(#${patId})"/>`)
+      : style === "pillow-ring"
+      ? `<ellipse cx="60" cy="74" rx="28" ry="18" fill="none" stroke="${accent}" stroke-width="2.2" stroke-dasharray="5 3"/>`
+      : style === "pillow-band"
+      ? `<rect x="24" y="64" width="72" height="24" rx="5" fill="${accent}" fill-opacity="0.25"/>`
+      : `<path d="M32 95 Q60 106 88 95" stroke="${accent}" stroke-width="2.8" stroke-linecap="round" fill="none"/>`;
+
+    return `<svg viewBox="0 0 120 140" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      ${defs}
+      <path d="M18 12 L102 12 L96 26 Q93 70 96 114 L102 128 L18 128 L24 114 Q27 70 24 26 Z" fill="url(#${gradId})" stroke="#18181b" stroke-width="2"/>
+      ${deco}
+      <rect x="27" y="37" width="66" height="19" rx="9.5" fill="rgba(8,10,22,0.84)"/>
+      <text x="60" y="49.5" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="900" font-size="9.5" fill="#fff" letter-spacing="0.7">${brandShort}</text>
+      <text x="60" y="76" text-anchor="middle" font-family="DM Sans, sans-serif" font-weight="800" font-size="7.1" fill="#fff">${nameShort}</text>
+      ${shineOverlay(`<path d="M18 12 L102 12 L96 26 Q93 70 96 114 L102 128 L18 128 L24 114 Q27 70 24 26 Z" fill="url(#${shineId})"/>`)}
+    </svg>`;
+  }
+
+  if (style === "gusset-arch" || style === "gusset-wave") {
+    const shape = style === "gusset-wave"
+      ? `<path d="M24 34 Q60 22 96 34 L92 124 L28 124 Z" fill="url(#${gradId})" stroke="#18181b" stroke-width="2"/>`
+      : `<path d="M26 24 Q60 14 94 24 L98 124 L22 124 Z" fill="url(#${gradId})" stroke="#18181b" stroke-width="2"/>`;
+    return `<svg viewBox="0 0 120 140" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      ${defs}
+      ${shape}
+      <circle cx="60" cy="84" r="24" fill="${accent}" fill-opacity="0.2" stroke="${accent}" stroke-width="1.6"/>
+      <rect x="30" y="38" width="60" height="18" rx="9" fill="#ffffff"/>
+      <text x="60" y="50" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="900" font-size="9.2" fill="${c2}">${brandShort}</text>
+      <text x="60" y="86" text-anchor="middle" font-family="DM Sans, sans-serif" font-weight="800" font-size="6.9" fill="#fff">${nameShort}</text>
+      ${shineOverlay(`<path d="M26 24 Q60 14 94 24 L98 124 L22 124 Z" fill="url(#${shineId})"/>`)}
+    </svg>`;
+  }
+
+  if (style === "bar-foil" || style === "bar-ribbed" || style === "bar-twist" || style === "bar-notch") {
+    const rot = style === "bar-twist" ? -8 : -14;
+    const edge = style === "bar-notch"
+      ? `<rect x="17" y="42" width="86" height="56" rx="4" fill="url(#${gradId})" stroke="#18181b" stroke-width="2"/>`
+      : `<rect x="17" y="42" width="86" height="56" rx="11" fill="url(#${gradId})" stroke="#18181b" stroke-width="2"/>`;
+    return `<svg viewBox="0 0 120 140" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      ${defs}
+      <g transform="rotate(${rot} 60 70)">
+        <polygon points="7,47 18,43 18,97 7,93 11,70" fill="${accent}" stroke="#18181b" stroke-width="1.5"/>
+        <polygon points="113,47 102,43 102,97 113,93 109,70" fill="${accent}" stroke="#18181b" stroke-width="1.5"/>
+        ${edge}
+        <text x="60" y="64" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="900" font-size="11" fill="#fff">${brandShort}</text>
+        <rect x="25" y="71" width="70" height="15" rx="7.5" fill="${accent}"/>
+        <text x="60" y="81" text-anchor="middle" font-family="DM Sans, sans-serif" font-weight="800" font-size="6.7" fill="#111827">${nameShort}</text>
+      </g>
+    </svg>`;
+  }
+
+  if (style === "tablet-squares" || style === "tablet-crest" || style === "tablet-ribbon") {
+    return `<svg viewBox="0 0 120 140" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      ${defs}
+      <rect x="20" y="16" width="80" height="108" rx="12" fill="url(#${gradId})" stroke="#18181b" stroke-width="2"/>
+      <rect x="20" y="68" width="80" height="18" fill="${accent}" fill-opacity="0.9"/>
+      <text x="60" y="41" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="900" font-size="10.2" fill="#fff">${brandShort}</text>
+      <text x="60" y="80" text-anchor="middle" font-family="DM Sans, sans-serif" font-weight="900" font-size="6.8" fill="#111827">${nameShort}</text>
+      <circle cx="60" cy="103" r="11" fill="rgba(255,255,255,0.22)" stroke="${accent}" stroke-width="1.5"/>
+      ${shineOverlay(`<rect x="20" y="16" width="80" height="108" rx="12" fill="url(#${shineId})"/>`)}
+    </svg>`;
+  }
+
+  if (style === "wafer-clean" || style === "wafer-arch") {
+    return `<svg viewBox="0 0 120 140" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      ${defs}
+      <rect x="23" y="20" width="74" height="100" rx="14" fill="url(#${gradId})" stroke="#18181b" stroke-width="2"/>
+      <path d="M23 58 Q60 44 97 58 L97 98 Q60 112 23 98 Z" fill="rgba(8,9,19,0.78)"/>
+      <text x="60" y="44" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="900" font-size="9.8" fill="#fff">${brandShort}</text>
+      <text x="60" y="79" text-anchor="middle" font-family="DM Sans, sans-serif" font-weight="800" font-size="6.9" fill="${accent}">${nameShort}</text>
+      ${shineOverlay(`<rect x="23" y="20" width="74" height="100" rx="14" fill="url(#${shineId})"/>`)}
+    </svg>`;
+  }
+
+  if (style === "biscuit-round" || style === "biscuit-stack") {
+    return `<svg viewBox="0 0 120 140" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      ${defs}
+      <rect x="25" y="15" width="70" height="110" rx="18" fill="url(#${gradId})" stroke="#18181b" stroke-width="2"/>
+      <circle cx="60" cy="88" r="21" fill="#451a03" stroke="${accent}" stroke-width="2"/>
+      <rect x="30" y="30" width="60" height="18" rx="9" fill="#ffffff"/>
+      <text x="60" y="42" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="900" font-size="9.2" fill="${c2}">${brandShort}</text>
+      <text x="60" y="60" text-anchor="middle" font-family="DM Sans, sans-serif" font-weight="800" font-size="6.8" fill="${accent}">${nameShort}</text>
+      ${shineOverlay(`<rect x="25" y="15" width="70" height="110" rx="18" fill="url(#${shineId})"/>`)}
+    </svg>`;
+  }
+
+  if (style === "cake-dome" || style === "cake-stripe") {
+    return `<svg viewBox="0 0 120 140" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      ${defs}
+      <path d="M22 46 Q60 14 98 46 L94 122 L26 122 Z" fill="url(#${gradId})" stroke="#18181b" stroke-width="2"/>
+      <rect x="28" y="54" width="64" height="18" rx="9" fill="rgba(8,9,19,0.82)"/>
+      <text x="60" y="66" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="900" font-size="9.2" fill="${accent}">${brandShort}</text>
+      <text x="60" y="92" text-anchor="middle" font-family="DM Sans, sans-serif" font-weight="800" font-size="6.9" fill="#fff">${nameShort}</text>
+      ${shineOverlay(`<path d="M22 46 Q60 14 98 46 L94 122 L26 122 Z" fill="url(#${shineId})"/>`)}
+    </svg>`;
+  }
+
+  if (style === "candy-pouch" || style === "candy-twist" || style === "gum-pack" || style === "gum-blister") {
+    return `<svg viewBox="0 0 120 140" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      ${defs}
+      <rect x="21" y="18" width="78" height="104" rx="20" fill="url(#${gradId})" stroke="#18181b" stroke-width="2"/>
+      <rect x="30" y="31" width="60" height="18" rx="9" fill="#ffffff"/>
+      <text x="60" y="43" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="900" font-size="9.2" fill="${c2}">${brandShort}</text>
+      <text x="60" y="66" text-anchor="middle" font-family="DM Sans, sans-serif" font-weight="800" font-size="6.9" fill="#fff">${nameShort}</text>
+      <circle cx="44" cy="92" r="8" fill="${accent}"/>
+      <circle cx="62" cy="97" r="9" fill="#ffffff"/>
+      <circle cx="78" cy="87" r="7" fill="${accent}"/>
+      ${shineOverlay(`<rect x="21" y="18" width="78" height="104" rx="20" fill="url(#${shineId})"/>`)}
+    </svg>`;
+  }
+
+  if (style === "nuts-pouch" || style === "nuts-window") {
+    return `<svg viewBox="0 0 120 140" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      ${defs}
+      <path d="M24 16 L96 16 L92 124 L28 124 Z" fill="url(#${gradId})" stroke="#18181b" stroke-width="2"/>
+      <ellipse cx="60" cy="92" rx="22" ry="18" fill="rgba(254,240,138,0.22)" stroke="${accent}" stroke-width="1.6"/>
+      <rect x="29" y="32" width="62" height="18" rx="9" fill="rgba(8,10,22,0.85)"/>
+      <text x="60" y="44" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="900" font-size="9.2" fill="#fff">${brandShort}</text>
+      <text x="60" y="68" text-anchor="middle" font-family="DM Sans, sans-serif" font-weight="800" font-size="6.8" fill="#fff">${nameShort}</text>
+      ${shineOverlay(`<path d="M24 16 L96 16 L92 124 L28 124 Z" fill="url(#${shineId})"/>`)}
+    </svg>`;
+  }
+
+  if (style === "ice-stick" || style === "ice-cone" || style === "ice-tub") {
+    if (style === "ice-cone") {
+      return `<svg viewBox="0 0 120 140" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+        ${defs}
+        <polygon points="36,56 84,56 60,128" fill="#d99b52" stroke="#18181b" stroke-width="2"/>
+        <circle cx="60" cy="44" r="28" fill="url(#${gradId})" stroke="#18181b" stroke-width="2"/>
+        <text x="60" y="47" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="900" font-size="8.5" fill="#fff">${brandShort}</text>
+      </svg>`;
+    }
+    return `<svg viewBox="0 0 120 140" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      ${defs}
+      <rect x="54" y="96" width="12" height="32" rx="5" fill="#e7c697" stroke="#18181b" stroke-width="1.8"/>
+      <rect x="31" y="16" width="58" height="84" rx="26" fill="url(#${gradId})" stroke="#18181b" stroke-width="2"/>
+      <rect x="27" y="63" width="66" height="18" rx="9" fill="rgba(8,9,19,0.85)"/>
+      <text x="60" y="75" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="900" font-size="8.8" fill="${accent}">${brandShort}</text>
+      <text x="60" y="91" text-anchor="middle" font-family="DM Sans, sans-serif" font-weight="700" font-size="6.6" fill="#fff">${nameShort}</text>
+      ${shineOverlay(`<rect x="31" y="16" width="58" height="84" rx="26" fill="url(#${shineId})"/>`)}
+    </svg>`;
+  }
+
+  if (style === "bottle-pet" || style === "bottle-glass") {
+    return `<svg viewBox="0 0 120 140" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      ${defs}
+      <rect x="50" y="9" width="20" height="9" rx="2.5" fill="${accent}" stroke="#18181b" stroke-width="1.6"/>
+      <path d="M51 18 L69 18 L73 42 Q82 52 82 66 L82 121 Q82 129 74 129 L46 129 Q38 129 38 121 L38 66 Q38 52 47 42 Z" fill="url(#${gradId})" stroke="#18181b" stroke-width="2"/>
+      <rect x="39" y="66" width="42" height="35" fill="rgba(8,9,19,0.84)"/>
+      <text x="60" y="81" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="900" font-size="8.6" fill="#fff">${brandShort}</text>
+      <text x="60" y="94" text-anchor="middle" font-family="DM Sans, sans-serif" font-weight="700" font-size="6.4" fill="${accent}">${nameShort}</text>
+      ${shineOverlay(`<path d="M51 18 L69 18 L73 42 Q82 52 82 66 L82 121 Q82 129 74 129 L46 129 Q38 129 38 121 L38 66 Q38 52 47 42 Z" fill="url(#${shineId})"/>`)}
+    </svg>`;
+  }
+
+  if (style === "carton-gable" || style === "carton-spout") {
+    return `<svg viewBox="0 0 120 140" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      ${defs}
+      <polygon points="31,23 89,23 95,37 25,37" fill="${accent}" stroke="#18181b" stroke-width="1.8"/>
+      <rect x="25" y="37" width="70" height="89" rx="7" fill="url(#${gradId})" stroke="#18181b" stroke-width="2"/>
+      <rect x="30" y="48" width="60" height="18" rx="9" fill="rgba(8,9,19,0.84)"/>
+      <text x="60" y="60" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="900" font-size="8.8" fill="#fff">${brandShort}</text>
+      <text x="60" y="90" text-anchor="middle" font-family="DM Sans, sans-serif" font-weight="800" font-size="6.8" fill="#fff">${nameShort}</text>
+      ${shineOverlay(`<rect x="25" y="37" width="70" height="89" rx="7" fill="url(#${shineId})"/>`)}
+    </svg>`;
+  }
+
+  return `<svg viewBox="0 0 120 140" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+    ${defs}
+    <rect x="37" y="13" width="46" height="7" rx="3" fill="#cbd5e1" stroke="#18181b" stroke-width="1.6"/>
+    <path d="M37 20 L83 20 L86 28 L86 116 L82 125 L38 125 L34 116 L34 28 Z" fill="url(#${gradId})" stroke="#18181b" stroke-width="2"/>
+    <path d="M34 53 Q60 43 86 53 L86 93 Q60 103 34 93 Z" fill="rgba(8,9,19,0.82)"/>
+    <text x="60" y="69" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="900" font-size="9.8" fill="#fff">${brandShort}</text>
+    <text x="60" y="83" text-anchor="middle" font-family="DM Sans, sans-serif" font-weight="700" font-size="6.6" fill="${accent}">${nameShort}</text>
+    ${shineOverlay(`<path d="M37 20 L83 20 L86 28 L86 116 L82 125 L38 125 L34 116 L34 28 Z" fill="url(#${shineId})"/>`)}
+  </svg>`;
+}
+
+function buildBasketShowcaseHTML() {
+  const showcaseIds = ["cips-1", "cik-1", "sek-3", "ice-1", "ice-11", "ice-18"];
+  const slots = [
+    { left: "16px", top: "36px", w: "78px", h: "92px", rot: "-13deg", z: 1 },
+    { left: "60px", top: "22px", w: "82px", h: "96px", rot: "-4deg", z: 2 },
+    { left: "106px", top: "24px", w: "82px", h: "96px", rot: "5deg", z: 2 },
+    { left: "150px", top: "38px", w: "78px", h: "92px", rot: "13deg", z: 1 },
+    { left: "40px", top: "64px", w: "78px", h: "90px", rot: "-7deg", z: 3 },
+    { left: "114px", top: "64px", w: "78px", h: "90px", rot: "8deg", z: 3 }
+  ];
+
+  const itemsHTML = slots.map((s, idx) => {
+    const p = products.find(item => item.id === showcaseIds[idx]) || products[idx % products.length];
+    const shadowStyle = isLowPowerDevice ? "" : ";filter:drop-shadow(0 8px 12px rgba(0,0,0,0.46))";
+    return `<div class="basket-mini" style="left:${s.left};top:${s.top};width:${s.w};height:${s.h};transform:rotate(${s.rot});z-index:${s.z}${shadowStyle}">${getPackagingSVG(p, "basket_" + idx)}</div>`;
+  }).join("");
+
+  return `
+    <div class="basket-scene">
+      <div class="basket-handle-arc"></div>
+      <div class="basket-back-rim"></div>
+      <div class="basket-items-layer">${itemsHTML}</div>
+      <div class="basket-front-shell">
+        <svg class="basket-weave-svg" viewBox="0 0 240 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="28" y1="8" x2="28" y2="76" stroke="#8c6d46" stroke-width="5.5" stroke-linecap="round"/>
+          <line x1="58" y1="8" x2="58" y2="76" stroke="#8c6d46" stroke-width="5.5" stroke-linecap="round"/>
+          <line x1="88" y1="8" x2="88" y2="76" stroke="#8c6d46" stroke-width="5.5" stroke-linecap="round"/>
+          <line x1="120" y1="8" x2="120" y2="76" stroke="#8c6d46" stroke-width="5.5" stroke-linecap="round"/>
+          <line x1="152" y1="8" x2="152" y2="76" stroke="#8c6d46" stroke-width="5.5" stroke-linecap="round"/>
+          <line x1="182" y1="8" x2="182" y2="76" stroke="#8c6d46" stroke-width="5.5" stroke-linecap="round"/>
+          <line x1="212" y1="8" x2="212" y2="76" stroke="#8c6d46" stroke-width="5.5" stroke-linecap="round"/>
+          <line x1="10" y1="28" x2="230" y2="28" stroke="#8c6d46" stroke-width="5" stroke-linecap="round"/>
+          <line x1="14" y1="56" x2="226" y2="56" stroke="#8c6d46" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>`;
+}
+
+function colorFor(cat) {
+  const map = {
+    "Cips & Tuzlu": ["#f59e0b", "#6e471b", "#241934"],
+    "Çikolata & Gofret": ["#d97706", "#6b3822", "#221830"],
+    "Bisküvi & Kek": ["#e879f9", "#69356e", "#221a38"],
+    "Şekerleme & Sakız": ["#fb7185", "#7a3058", "#211d3f"],
+    "Kuruyemiş": ["#34d399", "#275c48", "#1c2438"],
+    "Dondurma": ["#38bdf8", "#255e7a", "#1e203d"],
+    "İçecekler": ["#22d3ee", "#1d5b73", "#19223c"]
+  };
+  return map[cat] || ["#a78bfa", "#4c3b75", "#1c1e36"];
+}
+
+function updateTopStats() {
+  $("statProducts").textContent = products.length;
+  $("statBrands").textContent = unique(products.map(p => p.brand)).length;
+  $("statCategories").textContent = unique(products.map(p => p.cat)).length;
+  $("favCount").textContent = favoriteSet.size;
+  $("statFavorites").textContent = favoriteSet.size;
+  const totalCartQty = cartItems.reduce((sum, item) => sum + (item.qty || 1), 0);
+  if ($("cartCount")) $("cartCount").textContent = totalCartQty;
+  if ($("fbSavedCount")) $("fbSavedCount").textContent = feedbackList.length;
+  if (favoritesShelfOpen) renderFavoritesShelf();
+  if (cartShelfOpen) renderCartShelf();
+}
+
+function init() {
+  const validIds = new Set(products.map(p => p.id));
+  favorites = favorites.filter(id => validIds.has(id));
+  favoriteSet = new Set(favorites);
+  saveDeviceFavorites(favorites);
+  cartItems = cartItems.filter(item => item && validIds.has(item.productId));
+  try {
+    localStorage.setItem("farketmezCart", JSON.stringify(cartItems));
+  } catch (_) {}
+
+  $("heroPackStage").innerHTML = buildBasketShowcaseHTML();
+
+  const initialQuickIdx = Math.floor(Math.random() * products.length);
+  currentQuickIndex = initialQuickIdx;
+  $("quickDiscoveryPack").innerHTML = getPackagingSVG(products[initialQuickIdx], "quickinit");
+
+  updateTopStats();
+  renderCategories();
+  renderBrandOptions();
+  renderProducts();
+  renderFeedbackList();
+}
+
+function renderCategories() {
+  const cats = ["Tümü", ...categoryInfo.map(c => c.name)];
+  $("categories").innerHTML = cats.map(c => {
+    const active = selectedCategory === c;
+    return `<button class="cat ${active ? "active" : ""}" onclick="selectCategory('${c}')">${c}</button>`;
+  }).join("");
+}
+
+function selectCategory(cat) {
+  selectedCategory = cat;
+  renderCategories();
+  renderProducts();
+}
+
+function resetAllFilters(e) {
+  if (e) e.preventDefault();
+  selectedCategory = "Tümü";
+  $("marketFilter").value = "";
+  $("brandFilter").value = "";
+  $("search").value = "";
+  $("sortFilter").value = "default";
+  renderCategories();
+  renderProducts();
+  window.scrollTo({ top: 0, behavior: isLowPowerDevice ? "auto" : "smooth" });
+}
+
+function renderBrandOptions() {
+  const currentVal = $("brandFilter").value;
+  const brands = unique(products.map(p => p.brand)).sort((a, b) => a.localeCompare(b, "tr"));
+  $("brandFilter").innerHTML = '<option value="">Tüm Markalar</option>' + brands.map(b => `<option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`).join("");
+  if (brands.includes(currentVal)) $("brandFilter").value = currentVal;
+}
+
+function scheduleRenderProducts() {
+  clearTimeout(searchDebounceTimer);
+  searchDebounceTimer = setTimeout(renderProducts, isLowPowerDevice ? 110 : 40);
+}
+
+function renderProducts() {
+  let list = [...products];
+  const query = $("search").value.trim().toLocaleLowerCase("tr");
+  const market = $("marketFilter").value;
+  const brand = $("brandFilter").value;
+  const sort = $("sortFilter").value;
+
+  if (selectedCategory !== "Tümü") list = list.filter(p => p.cat === selectedCategory);
+  if (market) list = list.filter(p => p.prices && typeof p.prices[market] === "number");
+  if (brand) list = list.filter(p => p.brand === brand);
+  if (query) {
+    list = list.filter(p => {
+      const meta = productMeta.get(p.id);
+      return meta && meta.searchBlob.includes(query);
+    });
+  }
+
+  if (sort === "cheapest") {
+    list.sort((a, b) => (productMeta.get(a.id).stats.min ?? Infinity) - (productMeta.get(b.id).stats.min ?? Infinity));
+  } else if (sort === "gap") {
+    list.sort((a, b) => productMeta.get(b.id).stats.spread - productMeta.get(a.id).stats.spread);
+  } else if (sort === "az") {
+    list.sort((a, b) => a.name.localeCompare(b.name, "tr"));
+  } else if (sort === "brand") {
+    list.sort((a, b) => a.brand.localeCompare(b.brand, "tr"));
+  }
+
+  $("resultCount").textContent = `${list.length} ürün`;
+
+  if (!list.length) {
+    $("productGrid").innerHTML = `
+      <div class="empty">
+        <b style="font-size:17px;color:var(--text);display:block;margin-bottom:6px">Aradığın kriterlere uygun ürün bulunamadı.</b>
+        <p style="margin:0 0 14px">Filtreleri sıfırlayarak tüm ürünleri yeniden görüntüleyebilirsin.</p>
+        <button class="secondary-btn" onclick="resetAllFilters()">Filtreleri Temizle</button>
+      </div>`;
+    return;
+  }
+
+  const fragHtml = list.map(p => {
+    const i = productIndexById.get(p.id);
+    const colors = colorFor(p.cat);
+    const isFav = favoriteSet.has(p.id);
+    const meta = productMeta.get(p.id);
+    const cheapestLabel = meta ? meta.cheapestText : "En ucuz: —";
+
+    return `<article class="product liquid-glass" style="--glow:${colors[0]}" onclick="openDetail(${i})">
+      <div class="product-art" style="--art1:${colors[1]};--art2:${colors[2]}">
+        <span class="product-label">${escapeHtml(p.cat.toUpperCase())}</span>
+        <button class="heart ${isFav ? "active" : ""}" onclick="toggleFavorite(event, ${i})" title="${isFav ? "Favorilerden çıkar" : "Favorilere ekle"}" aria-label="Favori">${isFav ? "♥" : "♡"}</button>
+        <div class="pack-visual">${getPackagingSVG(p, "card")}</div>
+      </div>
+      <div class="brand">${escapeHtml(p.brand)}</div>
+      <h3>${escapeHtml(p.name)}</h3>
+      <div class="variant">${escapeHtml(p.desc || "")}</div>
+      <div class="cheapest-banner">
+        <span class="cheapest-banner-text">${escapeHtml(cheapestLabel)}</span>
+      </div>
+      <div class="card-bottom">
+        <span>Normal Raf Fiyatı</span>
+        <span class="detail-link">İNCELE ↗</span>
+      </div>
+    </article>`;
+  }).join("");
+
+  $("productGrid").innerHTML = fragHtml;
+}
+
+function toggleFavorite(e, i) {
+  e.stopPropagation();
+  const p = products[i];
+  if (!p) return;
+  if (favoriteSet.has(p.id)) {
+    favoriteSet.delete(p.id);
+    favorites = favorites.filter(x => x !== p.id);
+    showToast(`${p.name} favorilerden çıkarıldı`);
+  } else {
+    favoriteSet.add(p.id);
+    favorites.push(p.id);
+    showToast(`♥ ${p.name} favorilere eklendi`);
+  }
+  saveDeviceFavorites(favorites);
+  renderProducts();
+  updateTopStats();
+}
+
+function toggleFavoritesShelf() {
+  favoritesShelfOpen = !favoritesShelfOpen;
+  $("favNavBtn").classList.toggle("active-fav", favoritesShelfOpen);
+  $("favoritesShelf").style.display = favoritesShelfOpen ? "block" : "none";
+  if (favoritesShelfOpen) {
+    renderFavoritesShelf();
+    $("favoritesShelf").scrollIntoView({ behavior: isLowPowerDevice ? "auto" : "smooth", block: "nearest" });
+  }
+}
+
+function renderFavoritesShelf() {
+  const favProducts = favorites
+    .map(id => productIndexById.has(id) ? productIndexById.get(id) : -1)
+    .filter(idx => idx !== -1);
+
+  if (!favProducts.length) {
+    $("favoritesShelfContent").innerHTML = `<div class="shelf-empty">Bu cihazın favorilerinde ürün yok. Ürünlerin kalp simgesine basarak ekleyebilirsin.</div>`;
+    return;
+  }
+
+  $("favoritesShelfContent").innerHTML = `<div class="shelf-grid">${favProducts.map(idx => {
+    const p = products[idx];
+    const minP = productMeta.get(p.id).stats.min;
+    return `
+      <div class="shelf-card">
+        <div class="shelf-mini-pack" onclick="openDetail(${idx})" title="Detayı Gör">${getPackagingSVG(p, "favshelf_" + p.id)}</div>
+        <div class="cart-item-main" style="cursor:pointer" onclick="openDetail(${idx})">
+          <div class="brand" style="font-size:9.5px">${escapeHtml(p.brand)}</div>
+          <div class="cart-item-title">${escapeHtml(p.name)}</div>
+          <div class="cart-item-meta">${escapeHtml(p.cat)} · En düşük: ${minP !== null ? formatTL(minP) : "—"}</div>
+        </div>
+        <button class="qty-btn" onclick="toggleFavorite(event, ${idx})" title="Favoriden Çıkar" aria-label="Favoriden Çıkar">♥</button>
+      </div>`;
+  }).join("")}</div>`;
+}
+
+function toggleCartShelf() {
+  cartShelfOpen = !cartShelfOpen;
+  $("cartNavBtn").classList.toggle("active-cart", cartShelfOpen);
+  $("cartShelf").style.display = cartShelfOpen ? "block" : "none";
+  if (cartShelfOpen) {
+    renderCartShelf();
+    $("cartShelf").scrollIntoView({ behavior: isLowPowerDevice ? "auto" : "smooth", block: "nearest" });
+  }
+}
+
+function renderCartShelf() {
+  $("clearCartShelfBtn").style.display = cartItems.length ? "inline-flex" : "none";
+
+  if (!cartItems.length) {
+    $("cartShelfContent").innerHTML = `<div class="shelf-empty">Sepetinizde ürün yok. Ürün detayından "Sepetime Ekle" butonuna basarak sepetine ürün ekleyebilirsin.</div>`;
+    return;
+  }
+
+  $("cartShelfContent").innerHTML = `<div class="shelf-grid">${cartItems.map(it => {
+    const prodIdx = productIndexById.has(it.productId) ? productIndexById.get(it.productId) : -1;
+    const prod = prodIdx !== -1 ? products[prodIdx] : null;
+    return `
+      <div class="shelf-card">
+        ${prod ? `<div class="shelf-mini-pack" onclick="openDetail(${prodIdx})" title="Detayı Gör">${getPackagingSVG(prod, "cartshelf_" + prod.id)}</div>` : ""}
+        <div class="cart-item-main" ${prodIdx !== -1 ? `style="cursor:pointer" onclick="openDetail(${prodIdx})"` : ""}>
+          <div class="cart-item-title">${escapeHtml(it.title)}</div>
+          <div class="cart-item-meta">${escapeHtml(it.meta || "")}</div>
+        </div>
+        <div class="qty-controls">
+          <button class="qty-btn" onclick="changeCartQty('${escapeHtml(it.id)}', -1)" aria-label="Azalt">−</button>
+          <span style="min-width:18px;text-align:center;font-weight:800;font-size:12.5px">${it.qty}</span>
+          <button class="qty-btn" onclick="changeCartQty('${escapeHtml(it.id)}', 1)" aria-label="Artır">+</button>
+          <button class="qty-btn" onclick="removeCartItem('${escapeHtml(it.id)}')" aria-label="Sil">✕</button>
+        </div>
+      </div>`;
+  }).join("")}</div>`;
+}
+
+function saveCart() {
+  try {
+    localStorage.setItem("farketmezCart", JSON.stringify(cartItems));
+  } catch (_) {}
+  updateTopStats();
+}
+
+function toggleCartFromModal(i) {
+  const p = products[i];
+  if (!p) return;
+  const avail = productMeta.get(p.id).availMarkets;
+  const existing = cartItems.find(item => item.productId === p.id);
+  if (existing) {
+    existing.qty += 1;
+    showToast(`🛒 ${p.name} adedi ${existing.qty} yapıldı`);
+  } else {
+    cartItems.push({
+      id: "prod_" + p.id,
+      productId: p.id,
+      title: `${p.brand} — ${p.name}`,
+      meta: `${p.cat} · ${avail.join(", ")}`,
+      qty: 1
+    });
+    showToast(`🛒 ${p.name} sepetine eklendi`);
+  }
+  saveCart();
+  openDetail(i);
+}
+
+function changeCartQty(itemId, delta) {
+  const idx = cartItems.findIndex(item => item.id === itemId);
+  if (idx === -1) return;
+  const nextQty = (cartItems[idx].qty || 1) + delta;
+  if (nextQty <= 0) {
+    cartItems.splice(idx, 1);
+  } else {
+    cartItems[idx].qty = nextQty;
+  }
+  saveCart();
+}
+
+function removeCartItem(itemId) {
+  cartItems = cartItems.filter(item => item.id !== itemId);
+  saveCart();
+}
+
+function clearCart() {
+  cartItems = [];
+  saveCart();
+  showToast("Sepet temizlendi");
+}
+
+function getRandomProductIndex(excludeIndex = null) {
+  if (products.length <= 1) return 0;
+  let idx;
+  do {
+    idx = Math.floor(Math.random() * products.length);
+  } while (idx === excludeIndex);
+  return idx;
+}
+
+function cycleQuickSnack() {
+  const nextIdx = getRandomProductIndex(currentQuickIndex);
+  currentQuickIndex = nextIdx;
+  const p = products[nextIdx];
+  const cheapStr = productMeta.get(p.id).cheapestText;
+
+  $("quickDiscoveryPack").innerHTML = getPackagingSVG(p, "quick_" + nextIdx);
+  $("quickDiscoveryTitle").textContent = `${p.brand} — ${p.name}`;
+  $("quickDiscoveryDesc").textContent = `${p.cat} · ${cheapStr}`;
+  $("quickInspectBtn").style.display = "inline-flex";
+  $("quickPickBtnText").textContent = "Yeniden Seç";
+}
+
+function openCurrentQuickSnack() {
+  if (currentQuickIndex !== null) {
+    openDetail(currentQuickIndex);
+  } else {
+    randomSnack(true);
+  }
+}
+
+function randomSnack(showNotification = false, excludeIndex = null) {
+  const nextIdx = getRandomProductIndex(excludeIndex);
+  currentQuickIndex = nextIdx;
+  openDetail(nextIdx);
+  if (showNotification) {
+    showToast("Sürpriz önerin hazır!");
+  }
+}
+
+function openDetail(i) {
+  const p = products[i];
+  if (!p) return;
+  const colors = colorFor(p.cat);
+  const isFav = favoriteSet.has(p.id);
+  const cartEntry = cartItems.find(item => item.productId === p.id);
+  const stats = productMeta.get(p.id).stats;
+
+  const priceRowsHTML = MARKET_KEYS.map(m => {
+    const val = p.prices ? p.prices[m] : null;
+    const isValid = typeof val === "number";
+    const isMin = isValid && val === stats.min && stats.cheapest.length < MARKET_KEYS.length;
+    const isMax = isValid && val === stats.max && stats.priciest.length > 0 && val !== stats.min;
+    const cls = !isValid ? "price-cell na" : isMin ? "price-cell cheapest" : isMax ? "price-cell priciest" : "price-cell";
+    const tag = isMin ? " (En Ucuz)" : isMax ? " (En Pahalı)" : "";
+    return `<div class="${cls}">
+      <span class="m-name">${escapeHtml(m)}${escapeHtml(tag)}</span>
+      <span class="m-val">${isValid ? formatTL(val) : "—"}</span>
+    </div>`;
+  }).join("");
+
+  $("detailContent").innerHTML = `
+    <div class="detail-header-row">
+      <div class="modal-art" style="background:radial-gradient(circle at 30% 25%, ${colors[1]}, ${colors[2]})">
+        <div class="modal-pack-wrap">${getPackagingSVG(p, "modal_" + p.id)}</div>
+      </div>
+      <div class="detail-meta-col">
+        <div class="brand">${escapeHtml(p.brand)} · ${escapeHtml(p.cat)}</div>
+        <h2>${escapeHtml(p.name)}</h2>
+        <p>${escapeHtml(p.desc || "Bu ürün FARKETMEZZ kataloğunda yer alıyor.")}</p>
+      </div>
+    </div>
+    <div class="market-note">
+      <div style="font-weight:800;margin-bottom:6px;color:#5ce1e6">NORMAL RAF FİYATLARI (İNDİRİMSİZ)</div>
+      <div class="modal-price-grid">${priceRowsHTML}</div>
+    </div>
+    <div class="modal-actions-three">
+      <button class="secondary-btn" onclick="toggleFavoriteFromModal(${i})">
+        ${isFav ? "♥ Favoride" : "♡ Favorilerime Ekle"}
+      </button>
+      <button class="secondary-btn" onclick="toggleCartFromModal(${i})">
+        ${cartEntry ? `🛒 Sepette (${cartEntry.qty})` : "🛒 Sepetime Ekle"}
+      </button>
+      <button class="primary-btn" onclick="randomSnack(false, ${i})">
+        Başka Öner
+      </button>
+    </div>`;
+  $("detailBackdrop").classList.add("show");
+  document.body.style.overflow = "hidden";
+}
+
+function toggleFavoriteFromModal(i) {
+  const p = products[i];
+  if (!p) return;
+  if (favoriteSet.has(p.id)) {
+    favoriteSet.delete(p.id);
+    favorites = favorites.filter(x => x !== p.id);
+    showToast(`${p.name} favorilerden çıkarıldı`);
+  } else {
+    favoriteSet.add(p.id);
+    favorites.push(p.id);
+    showToast(`♥ ${p.name} favorilere eklendi`);
+  }
+  saveDeviceFavorites(favorites);
+  renderProducts();
+  updateTopStats();
+  openDetail(i);
+}
+
+function showFeedbackThanksBubble() {
+  const bubble = $("feedbackThanksBubble");
+  if (!bubble) return;
+  bubble.classList.add("show");
+  clearTimeout(feedbackThanksTimer);
+  feedbackThanksTimer = setTimeout(() => {
+    bubble.classList.remove("show");
+  }, 3600);
+}
+
+function submitFeedback(e) {
+  e.preventDefault();
+  const type = $("fbType").value;
+  const sender = ($("fbName").value || "").trim() || "Misafir";
+  const message = ($("fbMessage").value || "").trim();
+
+  if (!message) {
+    showToast("Lütfen bir şikayet veya öneri mesajı yaz.");
+    return;
+  }
+
+  feedbackList.unshift({
+    id: "fb_" + Date.now(),
+    type,
+    sender,
+    message,
+    date: new Date().toLocaleDateString("tr-TR")
+  });
+  try {
+    localStorage.setItem("farketmezFeedback", JSON.stringify(feedbackList));
+  } catch (_) {}
+  $("fbMessage").value = "";
+  updateTopStats();
+  renderFeedbackList();
+  showFeedbackThanksBubble();
+}
+
+function renderFeedbackList() {
+  if (!feedbackList.length) {
+    $("feedbackList").innerHTML = `<div class="feedback-item"><div class="feedback-item-msg" style="color:var(--muted)">Henüz kayıtlı bir şikayet veya öneri bulunmuyor.</div></div>`;
+    return;
+  }
+
+  $("feedbackList").innerHTML = feedbackList.map(item => `
+    <div class="feedback-item">
+      <div class="feedback-item-top">
+        <span>${escapeHtml(item.type)} · ${escapeHtml(item.sender)}</span>
+        <span>${escapeHtml(item.date)}</span>
+      </div>
+      <div class="feedback-item-msg">${escapeHtml(item.message)}</div>
+    </div>`).join("");
+}
+
+function closeModal(id) {
+  $(id).classList.remove("show");
+  document.body.style.overflow = "";
+}
+
+function backdropClose(e, id) { if (e.target.id === id) closeModal(id); }
+
+function showToast(message) {
+  const el = $("toast");
+  el.textContent = message;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+}
+
+// Track liquid glass highlight on desktop pointer devices
+if (!isLowPowerDevice) {
+  document.addEventListener("pointermove", e => {
+    if (isMobileViewport() || e.pointerType !== "mouse") return;
+    const surface = e.target.closest(".liquid-glass, .modal");
+    if (!surface) return;
+    const rect = surface.getBoundingClientRect();
+    surface.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+    surface.style.setProperty("--my", `${e.clientY - rect.top}px`);
+  }, { passive: true });
+}
+
+// Click burst particles (disabled on low-power devices to save main-thread & GPU work)
+if (!isLowPowerDevice) {
+  document.addEventListener("click", e => {
+    const palette = [
+      "rgba(167, 139, 250, 0.75)",
+      "rgba(255, 110, 180, 0.75)",
+      "rgba(92, 225, 230, 0.75)"
+    ];
+    const particleCount = isMobileViewport() ? 5 : 10;
+    const frag = document.createDocumentFragment();
+    const created = [];
+
+    for (let i = 0; i < particleCount; i++) {
+      const p = document.createElement("span");
+      p.className = "neon-particle";
+      const angle = (Math.PI * 2 * i) / particleCount + (Math.random() - 0.5) * 0.45;
+      const dist = isMobileViewport() ? 16 + Math.random() * 20 : 22 + Math.random() * 32;
+      const tx = Math.cos(angle) * dist;
+      const ty = Math.sin(angle) * dist;
+      const size = 4 + Math.random() * 3.5;
+      const color = palette[i % palette.length];
+
+      p.style.left = e.clientX + "px";
+      p.style.top = e.clientY + "px";
+      p.style.width = size + "px";
+      p.style.height = size + "px";
+      p.style.background = color;
+      p.style.boxShadow = `0 0 8px ${color}`;
+      p.style.setProperty("--tx", `${tx}px`);
+      p.style.setProperty("--ty", `${ty}px`);
+      p.style.setProperty("--dur", `${460 + Math.random() * 180}ms`);
+
+      frag.appendChild(p);
+      created.push(p);
+    }
+
+    document.body.appendChild(frag);
+    setTimeout(() => {
+      for (let i = 0; i < created.length; i++) {
+        created[i].remove();
+      }
+    }, 700);
+  }, { passive: true });
+}
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+    closeModal("detailBackdrop");
+  }
+});
+
+function ensureCatalogRendered() {
+  try {
+    if (!$("productGrid") || !$("productGrid").children.length) {
+      init();
+    }
+  } catch (_) {}
+}
+
+init();
+document.addEventListener("DOMContentLoaded", ensureCatalogRendered);
+window.addEventListener("load", ensureCatalogRendered);
+</script>
+</body>
+</html>
